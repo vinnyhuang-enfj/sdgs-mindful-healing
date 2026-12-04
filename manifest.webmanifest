@@ -1,0 +1,42 @@
+{
+  "id": "./",
+  "name": "森林療癒・心情溫度計與正念療癒空間",
+  "short_name": "心情溫度計",
+  "description": "3D 森林療癒互動空間：心情溫度計（BSRS-5）自我覺察、正念呼吸引導、西藏頌缽音療與療癒聲景。",
+  "lang": "zh-Hant-TW",
+  "dir": "ltr",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#688d42",
+  "theme_color": "#688d42",
+  "categories": ["health", "lifestyle", "education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    {
+      "name": "心情溫度計測量",
+      "short_name": "心情溫度計",
+      "url": "./index.html?panel=mood",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "正念呼吸引導",
+      "short_name": "調整呼吸",
+      "url": "./index.html?panel=breath",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "頌缽音療",
+      "short_name": "頌缽音療",
+      "url": "./index.html?panel=bowl",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
