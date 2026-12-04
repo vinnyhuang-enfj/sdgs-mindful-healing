@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>森林療癒・心情溫度計與正念療癒空間</title>
   <meta name="description" content="3D 森林療癒互動空間：心情溫度計（BSRS-5）自我覺察、正念呼吸引導、西藏頌缽音療與療癒聲景。" />
 
@@ -118,7 +118,7 @@
        - 安全區域（瀏海 / 動態島 / Home 指示條）
        - 手機直向：功能面板改為底部抽屜 (Bottom Sheet)
        - 手機橫向（矮螢幕）：精簡標頭、面板貼頂
-       - 超窄螢幕（≤ 380px）：底部導覽改為「圖示＋小字」直排
+       - 窄螢幕（< 768px）：底部功能列 2×2 排列，文字至少 16px
        ===================================================================== */
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
@@ -139,6 +139,7 @@
     #app-header h1 { line-height: 1.35; overflow-wrap: anywhere; }
     #app-header > div:first-child > .glass-panel { min-width: 0; }
     #app-header > div:first-child > .glass-panel > div { min-width: 0; }
+    #quick-controls { max-width: 100%; flex-wrap: wrap; }
     #side-panel > div:first-child { flex-shrink: 0; align-items: flex-start; gap: 0.5rem; }
     #side-panel > div:first-child > div { min-width: 0; flex: 1; align-items: flex-start; }
     #side-panel > div:first-child > button { flex-shrink: 0; width: 44px; }
@@ -177,7 +178,7 @@
     #side-panel > .panel-body { min-height: 0; overscroll-behavior: contain; }
 
     /* 手機直向：底部抽屜 */
-    @media (max-width: 639.98px) {
+    @media (max-width: 767.98px) {
       #nav-dock {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -224,6 +225,7 @@
       #app-header > div:last-child { display: none; }
       #app-header h1 { font-size: 1.28rem; }
       #side-panel {
+        left: auto;
         top: calc(0.5rem + var(--safe-top));
         bottom: calc(0.5rem + var(--safe-bottom));
         width: calc(52vw - 1rem);
@@ -235,7 +237,14 @@
         transform: none;
         bottom: calc(0.5rem + var(--safe-bottom));
       }
-      #dialogue-box { right: auto; width: calc(48vw - 1rem); }
+      #dialogue-box {
+        left: auto;
+        right: calc(0.75rem + var(--safe-right));
+        bottom: calc(0.5rem + var(--safe-bottom));
+        width: calc(52vw - 1rem);
+        max-height: calc(100dvh - 1rem - var(--safe-top) - var(--safe-bottom));
+      }
+      #quick-controls button > span:not(:first-child) { display: none; }
       .cam-btn { padding-top: 0.25rem; padding-bottom: 0.25rem; }
       #nav-dock {
         display: grid;
@@ -252,6 +261,11 @@
         font-size: 16px;
         line-height: 1.6;
       }
+    }
+
+    @media (max-width: 600px) and (max-height: 360px) and (orientation: landscape) {
+      #app-header h1 { font-size: 1rem; }
+      #nav-dock .nav-btn { flex-direction: column; gap: 0; }
     }
 
     /* 超窄螢幕：保留至少 16px 的導覽文字 */
@@ -304,7 +318,7 @@
       </div>
 
       <!-- Quick Right Controls: Reset View, Audio, Atmosphere -->
-      <div class="flex items-center gap-1.5 sm:gap-2 pointer-events-auto">
+      <div id="quick-controls" class="flex items-center gap-1.5 sm:gap-2 pointer-events-auto">
         <button id="btn-reset-view" onclick="focusCamera('panorama')"
           class="bg-amber-600 hover:bg-amber-700 active:scale-95 text-white text-xs sm:text-sm font-normal px-3.5 py-2 rounded-xl shadow-md transition flex items-center gap-1.5">
           <span>🔭</span><span class="hide-xs">回到全景</span>
