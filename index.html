@@ -151,6 +151,7 @@
     #nav-dock .nav-btn.bg-amber-600:hover { background-color: #b45309; }
     #toast { max-width: calc(100vw - 1.5rem); width: max-content; }
     #toast > div { white-space: normal; }
+    #dialogue-box.bird-dialogue #dlg-role { color: #0284c7; }
     #dialogue-box {
       width: min(520px, calc(100vw - 1.5rem));
       max-height: calc(100dvh - var(--header-bottom) - var(--dock-clearance));
@@ -644,6 +645,19 @@
       '「喵嗚～你是最棒的，我一直都在森林陪著你！」'
     ];
 
+    const BIRD_QUOTES = [
+      '「天空沒有規定飛翔的方向，人生也可以有自己的步調。」',
+      '「不必急著飛向遠方，此刻的微風與陽光，就是最美好的風景。」',
+      '「讓煩惱像落葉一樣，隨風飄去，讓心回到最初的自在。」',
+      '「每一隻鳥都有不同的飛翔姿態，你也不必成為別人期待的模樣。」',
+      '「輕輕吸氣，迎接美好；慢慢吐氣，放下牽掛。」',
+      '「累了，就找一根舒服的樹枝歇一歇，休息也是前進的一部分。」',
+      '「即使穿越烏雲，也別忘了，蔚藍的天空一直都在。」',
+      '「幸福不一定在遠方，也藏在一縷陽光、一陣微風與一顆知足的心裡。」',
+      '「真正的自由，不是飛得多高、多遠，而是心中少一分執著，多一分自在。」',
+      '「風來，輕輕飛翔；風停，靜靜欣賞。順應當下，處處皆是美好。」'
+    ];
+
     const appState = {
       activePanel: null,
       bsrsScores: [0, 0, 0, 0, 0, 0],
@@ -999,6 +1013,7 @@
 
       buildLightsAndSky();
       forest = buildForestScene(scene, IS_SMALL_DEVICE);
+      if (forest.bird) registerInteractive(forest.bird, 'bird', '悠遊（森林自在藍鳥）');
       buildFurniture();
       buildDynamicAppliances();
       buildLiveDisplays();
@@ -1739,6 +1754,9 @@
         playCatPurr();
         const q = CAT_QUOTES[Math.floor(Math.random() * CAT_QUOTES.length)];
         showDialogue('🐱', '麻糬', '森林療癒橘貓', q, []);
+      } else if (id === 'bird') {
+        const q = BIRD_QUOTES[Math.floor(Math.random() * BIRD_QUOTES.length)];
+        showDialogue('🐦', '悠遊', '森林自在藍鳥', q, []);
       }
     }
 
@@ -2117,7 +2135,16 @@
     }
 
     function showDialogue(avatar, name, role, text, actions) {
-      document.getElementById('dlg-avatar').textContent = avatar;
+      const avatarEl = document.getElementById('dlg-avatar');
+      avatarEl.textContent = avatar;
+      if (avatar === '🐦') {
+        const image = document.createElement('img');
+        image.src = 'icons/bluebird.svg';
+        image.alt = '藍鳥悠遊';
+        image.width = image.height = 64;
+        avatarEl.replaceChildren(image);
+      }
+      document.getElementById('dialogue-box').classList.toggle('bird-dialogue', avatar === '🐦');
       document.getElementById('dlg-name').textContent = name;
       document.getElementById('dlg-role').textContent = role;
       document.getElementById('dlg-text').textContent = text;
