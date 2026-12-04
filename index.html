@@ -152,6 +152,7 @@
     #toast { max-width: calc(100vw - 1.5rem); width: max-content; }
     #toast > div { white-space: normal; }
     #dialogue-box.bird-dialogue #dlg-role { color: #0284c7; }
+    #dialogue-box.bunny-dialogue #dlg-role { color: #557a2f; }
     #dialogue-box {
       width: min(520px, calc(100vw - 1.5rem));
       max-height: calc(100dvh - var(--header-bottom) - var(--dock-clearance));
@@ -658,6 +659,19 @@
       '「風來，輕輕飛翔；風停，靜靜欣賞。順應當下，處處皆是美好。」'
     ];
 
+    const BUNNY_QUOTES = [
+      '「心若安定，走到哪裡，都是一片幸福的森林。」',
+      '「別忘了把對別人的溫柔，也留一點給自己。」',
+      '「不必急著奔跑，慢慢走，也能遇見美好的風景。」',
+      '「昨天已經遠去，明天尚未到來，好好珍惜此刻的自己。」',
+      '「把心事輕輕放在草地上，讓微風帶走沉重，讓陽光留下溫暖。」',
+      '「不必事事完美，真實的你，就已經很美好。」',
+      '「幸福不是擁有更多，而是懂得珍惜眼前所擁有的一切。」',
+      '「即使只向前跳了一小步，也是值得歡喜的進步。」',
+      '「心中有善，眼裡有光，所到之處皆能綻放溫暖。」',
+      '「花有花開的時節，草有草長的步調，相信自己，一切慢慢來就好。」'
+    ];
+
     const appState = {
       activePanel: null,
       bsrsScores: [0, 0, 0, 0, 0, 0],
@@ -1014,6 +1028,7 @@
       buildLightsAndSky();
       forest = buildForestScene(scene, IS_SMALL_DEVICE);
       if (forest.bird) registerInteractive(forest.bird, 'bird', '悠遊（森林自在藍鳥）');
+      if (forest.bunny) registerInteractive(forest.bunny, 'bunny', '心安（森林安心白兔）');
       buildFurniture();
       buildDynamicAppliances();
       buildLiveDisplays();
@@ -1757,6 +1772,9 @@
       } else if (id === 'bird') {
         const q = BIRD_QUOTES[Math.floor(Math.random() * BIRD_QUOTES.length)];
         showDialogue('🐦', '悠遊', '森林自在藍鳥', q, []);
+      } else if (id === 'bunny') {
+        const q = BUNNY_QUOTES[Math.floor(Math.random() * BUNNY_QUOTES.length)];
+        showDialogue('🐰', '心安', '森林安心白兔', q, []);
       }
     }
 
@@ -2137,14 +2155,15 @@
     function showDialogue(avatar, name, role, text, actions) {
       const avatarEl = document.getElementById('dlg-avatar');
       avatarEl.textContent = avatar;
-      if (avatar === '🐦') {
+      if (avatar === '🐦' || avatar === '🐰') {
         const image = document.createElement('img');
-        image.src = 'icons/bluebird.svg';
-        image.alt = '藍鳥悠遊';
+        image.src = avatar === '🐰' ? 'icons/white-bunny.svg' : 'icons/bluebird.svg';
+        image.alt = avatar === '🐰' ? '白兔心安' : '藍鳥悠遊';
         image.width = image.height = 64;
         avatarEl.replaceChildren(image);
       }
       document.getElementById('dialogue-box').classList.toggle('bird-dialogue', avatar === '🐦');
+      document.getElementById('dialogue-box').classList.toggle('bunny-dialogue', avatar === '🐰');
       document.getElementById('dlg-name').textContent = name;
       document.getElementById('dlg-role').textContent = role;
       document.getElementById('dlg-text').textContent = text;

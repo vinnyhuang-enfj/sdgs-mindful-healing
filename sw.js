@@ -6,7 +6,7 @@
  * - 外部 CDN / Google Fonts：Stale-While-Revalidate
  * 每次發佈新版請修改 CACHE_VERSION，舊快取會在 activate 時自動清除。
  * ========================================================================= */
-const CACHE_VERSION = 'v1.4.0-bluebird';
+const CACHE_VERSION = 'v1.5.0-bunny';
 const APP_CACHE = `mood-app-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `mood-runtime-${CACHE_VERSION}`;
 
@@ -18,6 +18,7 @@ const APP_SHELL = [
   './manifest.webmanifest',
   './icons/favicon.svg',
   './icons/bluebird.svg',
+  './icons/white-bunny.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',

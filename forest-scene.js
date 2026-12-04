@@ -265,11 +265,11 @@ function buildForestScene(scene, smallDevice) {
   const tail = oval(bird, sphere, blue, -0.25, 0.18, 0, 0.18, 0.045, 0.07); tail.rotation.z = -0.35;
   bird.position.set(-5.1, 1.08, 4.1); bird.rotation.y = -0.4; scene.add(bird);
 
-  // 樹木、苔石與靜態動物共用實例批次，藍鳥保留獨立網格供點擊辨識。
+  // 樹木、苔石與靜態動物共用實例批次，藍鳥與白兔保留獨立網格供點擊辨識。
   scene.updateMatrixWorld(true);
   const batches = new Map();
   staticMeshes.forEach(mesh => {
-    if (mesh.parent === bird) return;
+    if (mesh.parent === bird || mesh.parent === bunny) return;
     const key = mesh.geometry.uuid + mesh.material.uuid;
     if (!batches.has(key)) batches.set(key, []);
     batches.get(key).push(mesh);
@@ -306,6 +306,7 @@ function buildForestScene(scene, smallDevice) {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   return {
     bird,
+    bunny,
     sunbeams,
     update(time) {
       if (reduceMotion) return;
