@@ -229,18 +229,24 @@ function buildForestScene(scene, smallDevice) {
 
   // 圖中的鹿、兔子與藍色小鳥，皆為可隨鏡頭旋轉的立體模型。
   const deer = new THREE.Group();
+  const deerHead = new THREE.Group();
+  deerHead.position.set(-0.34, 0.78, 0);
+  deer.add(deerHead);
   const deerMat = material(0xc5945d), cream = material(0xffefcd), dark = material(0x493b30);
   oval(deer, sphere, deerMat, 0, 0.61, 0, 0.48, 0.28, 0.22);
-  oval(deer, sphere, deerMat, -0.34, 0.91, 0, 0.15, 0.32, 0.15);
-  oval(deer, sphere, deerMat, -0.43, 1.16, 0, 0.24, 0.19, 0.16);
-  oval(deer, sphere, cream, -0.57, 1.09, 0.05, 0.12, 0.09, 0.12);
+  oval(deerHead, sphere, deerMat, -0.34, 0.91, 0, 0.15, 0.32, 0.15);
+  oval(deerHead, sphere, deerMat, -0.43, 1.16, 0, 0.24, 0.19, 0.16);
+  oval(deerHead, sphere, cream, -0.57, 1.09, 0.05, 0.12, 0.09, 0.12);
   [-1, 1].forEach(side => {
-    const ear = oval(deer, sphere, deerMat, -0.37, 1.4, side * 0.17, 0.085, 0.21, 0.06); ear.rotation.x = side * 0.5;
-    oval(deer, sphere, dark, -0.5, 1.19, side * 0.14, 0.025, 0.027, 0.016);
+    const ear = oval(deerHead, sphere, deerMat, -0.37, 1.4, side * 0.17, 0.085, 0.21, 0.06); ear.rotation.x = side * 0.5;
+    oval(deerHead, sphere, dark, -0.5, 1.19, side * 0.14, 0.025, 0.027, 0.016);
     [-0.28, 0.3].forEach(x => oval(deer, cylinder, deerMat, x, 0.26, side * 0.14, 0.055, 0.5, 0.055));
   });
   for (let i = 0; i < 9; i++) oval(deer, sphere, cream, -0.12 + (i % 3) * 0.17, 0.66 + Math.floor(i / 3) * 0.07, 0.205, 0.035, 0.025, 0.014);
   oval(deer, sphere, cream, 0.45, 0.75, 0, 0.1, 0.08, 0.08);
+  // 頭頸以頸部為軸轉向右前方，保留身體與站立位置。
+  deerHead.children.forEach(part => part.position.sub(deerHead.position));
+  deerHead.rotation.y = 2.4;
   deer.position.set(-6.2, 0.03, -0.5); deer.rotation.y = -0.3; scene.add(deer);
 
   const bunny = new THREE.Group(), white = material(0xfff7e9), pink = material(0xe9b3b2);
