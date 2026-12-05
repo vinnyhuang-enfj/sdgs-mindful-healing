@@ -153,6 +153,7 @@
     #toast > div { white-space: normal; }
     #dialogue-box.bird-dialogue #dlg-role { color: #0284c7; }
     #dialogue-box.bunny-dialogue #dlg-role { color: #557a2f; }
+    #dialogue-box.deer-dialogue #dlg-role { color: #8a653b; }
     #dialogue-box {
       width: min(520px, calc(100vw - 1.5rem));
       max-height: calc(100dvh - var(--header-bottom) - var(--dock-clearance));
@@ -672,6 +673,19 @@
       '「花有花開的時節，草有草長的步調，相信自己，一切慢慢來就好。」'
     ];
 
+    const DEER_QUOTES = [
+      '「偶爾迷路也沒關係，或許那是一條通往美好風景的新道路。」',
+      '「換一個角度看世界，阻擋你的大樹，也能成為守護你的綠蔭。」',
+      '「有時候，放下不是失去，而是讓心有更多空間迎接美好。」',
+      '「靜靜聆聽森林的聲音，也用心聆聽自己內在的聲音。」',
+      '「森林裡沒有唯一的道路，人生也不只有一種幸福的模樣。」',
+      '「煩惱如同森林中的薄霧，當智慧的陽光升起，眼前的道路便會漸漸清晰。」',
+      '「不必追隨別人的足跡，相信自己的智慧，走出屬於自己的風景。」',
+      '「不必急著尋找遠方的答案，生命的智慧，往往就藏在當下的一呼一吸。」',
+      '「多一分理解，少一分計較；多一分慈悲，少一分煩惱。」',
+      '「以慈悲為心，以智慧為路，即使身在幽深的森林，也能走向光明。」'
+    ];
+
     const appState = {
       activePanel: null,
       bsrsScores: [0, 0, 0, 0, 0, 0],
@@ -1029,6 +1043,7 @@
       forest = buildForestScene(scene, IS_SMALL_DEVICE);
       if (forest.bird) registerInteractive(forest.bird, 'bird', '悠遊（森林自在藍鳥）');
       if (forest.bunny) registerInteractive(forest.bunny, 'bunny', '心安（森林安心白兔）');
+      if (forest.deer) registerInteractive(forest.deer, 'deer', '慧解（森林智慧米鹿）');
       buildFurniture();
       buildDynamicAppliances();
       buildLiveDisplays();
@@ -1775,6 +1790,9 @@
       } else if (id === 'bunny') {
         const q = BUNNY_QUOTES[Math.floor(Math.random() * BUNNY_QUOTES.length)];
         showDialogue('🐰', '心安', '森林安心白兔', q, []);
+      } else if (id === 'deer') {
+        const q = DEER_QUOTES[Math.floor(Math.random() * DEER_QUOTES.length)];
+        showDialogue('🦌', '慧解', '森林智慧米鹿', q, []);
       }
     }
 
@@ -2155,15 +2173,16 @@
     function showDialogue(avatar, name, role, text, actions) {
       const avatarEl = document.getElementById('dlg-avatar');
       avatarEl.textContent = avatar;
-      if (avatar === '🐦' || avatar === '🐰') {
+      if (avatar === '🐦' || avatar === '🐰' || avatar === '🦌') {
         const image = document.createElement('img');
-        image.src = avatar === '🐰' ? 'icons/white-bunny.svg' : 'icons/bluebird.svg';
-        image.alt = avatar === '🐰' ? '白兔心安' : '藍鳥悠遊';
+        image.src = avatar === '🦌' ? 'icons/wisdom-deer.svg' : avatar === '🐰' ? 'icons/white-bunny.svg' : 'icons/bluebird.svg';
+        image.alt = avatar === '🦌' ? '米鹿慧解' : avatar === '🐰' ? '白兔心安' : '藍鳥悠遊';
         image.width = image.height = 64;
         avatarEl.replaceChildren(image);
       }
       document.getElementById('dialogue-box').classList.toggle('bird-dialogue', avatar === '🐦');
       document.getElementById('dialogue-box').classList.toggle('bunny-dialogue', avatar === '🐰');
+      document.getElementById('dialogue-box').classList.toggle('deer-dialogue', avatar === '🦌');
       document.getElementById('dlg-name').textContent = name;
       document.getElementById('dlg-role').textContent = role;
       document.getElementById('dlg-text').textContent = text;
