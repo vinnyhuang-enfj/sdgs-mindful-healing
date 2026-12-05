@@ -1,0 +1,112 @@
+/* 奶油白、森林綠與晨光金：保留原有響應式尺寸及互動。 */
+:root {
+  --forest-ink: #173c25;
+  --forest-leaf: #568137;
+  --forest-border: #c9d897;
+  --forest-cream: #fffdeb;
+}
+.glass-panel {
+  background: linear-gradient(135deg, rgba(255, 255, 243, .97), rgba(247, 245, 221, .95));
+  border: 1px solid var(--forest-border);
+  box-shadow: inset 0 1px 0 #fff, 0 7px 22px #163c2433;
+}
+.glass-dark {
+  background: linear-gradient(150deg, #315c2eea, #102f26ed);
+  border: 1px solid #d5dfa4;
+  box-shadow: inset 0 1px 3px #efffc353, 0 4px 10px #102f2640;
+}
+button:focus-visible { outline: 3px solid #e4b54a; outline-offset: 3px; }
+.brand-panel.glass-panel {
+  position: relative;
+  padding: .65rem 2rem .65rem 1rem;
+  border: 2px solid #c4d78d;
+  border-radius: 2.75rem 3.5rem 2.5rem 2rem;
+}
+.brand-mark { display: block; width: 3.5rem; height: 3.5rem; flex-shrink: 0; }
+.forest-icon { display: inline-block; width: 1.75rem; height: 1.75rem; flex-shrink: 0; vertical-align: middle; }
+.cam-btn .forest-icon { margin-right: .3rem; }
+#app-header h1 { color: #103c23; font-weight: 900; letter-spacing: .025em; }
+#app-header .header-sub { color: #426143; }
+.brand-panel::after, #nav-dock::before, #nav-dock::after {
+  content: '';
+  position: absolute;
+  width: 2.5rem;
+  height: 3rem;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 64'%3E%3Cpath d='M5 60Q31 40 35 5' fill='none' stroke='%235b8b32' stroke-width='2'/%3E%3Cpath d='M17 48Q-2 47 2 24Q23 30 17 48M27 34Q10 30 16 9Q34 19 27 34M30 28Q29 9 47 1Q50 22 30 28M23 45Q33 26 49 30Q45 49 23 45M9 57Q26 43 38 51Q25 65 9 57' fill='%238dbb49'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.brand-panel::after { right: .2rem; bottom: .1rem; width: 2rem; height: 2.6rem; }
+#quick-controls button {
+  border-radius: 1.4rem;
+  border: 1px solid #e0dfa9;
+  box-shadow: inset 0 2px 0 #ffffff9c, 0 5px 14px #16351d38;
+  color: var(--forest-ink);
+}
+#quick-controls #btn-reset-view {
+  background: linear-gradient(#ffb02e, #ef8604);
+  border: 2px solid #ffe39a;
+  color: #fff;
+  text-shadow: 0 1px 2px #89460059;
+}
+#quick-controls #btn-reset-view:hover { background: linear-gradient(#ffbd4d, #e77b00); }
+.cam-btn.glass-dark {
+  border: 2px solid #c6d797;
+  color: #fffde9;
+  padding: .45rem 1rem;
+}
+.cam-btn:hover, .cam-btn[aria-pressed="true"] {
+  background: linear-gradient(#63963b, #335d2b);
+  border-color: #f0f3ba;
+  box-shadow: inset 0 1px 4px #ffffcb80, 0 3px 12px #12381d50;
+}
+#nav-dock {
+  isolation: isolate;
+  border: 2px solid #d2df9f;
+  border-radius: 3rem;
+  padding: .45rem 2rem;
+  gap: 0;
+}
+#nav-dock::before { left: .15rem; bottom: .1rem; transform: scaleX(-1); opacity: .85; z-index: -1; }
+#nav-dock::after { right: .15rem; bottom: .1rem; opacity: .85; z-index: -1; }
+#nav-dock .nav-btn { color: #203b29; border-radius: 1.8rem; position: relative; }
+#nav-dock .nav-btn + .nav-btn::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 25%;
+  height: 50%;
+  border-left: 1px solid #cbd3a4;
+}
+#nav-dock .nav-btn:hover { background-color: #e5edcb; }
+#nav-dock .nav-btn.bg-amber-600 { background: #36613a; color: #fffdea; }
+#nav-dock .nav-btn.bg-amber-600:hover { background: #284c2c; }
+#dialogue-box > .glass-panel { border-left-color: #95ad55; border-radius: 1.6rem; }
+#dlg-name, #panel-title { color: var(--forest-ink); }
+#dialogue-box.bird-dialogue > .glass-panel { border-left-color: #70b1c6; }
+#dialogue-box.deer-dialogue > .glass-panel { border-left-color: #b99860; }
+#side-panel { border-radius: 1.8rem; }
+#side-panel > div:first-child { background: #f2f3d8; border-color: #d4ddb2; }
+#side-panel .bg-amber-600 { background-color: #416b38; }
+#side-panel .bg-amber-600:hover { background-color: #30572b; }
+#side-panel input[type="range"] { accent-color: #59813d; }
+.custom-scroll::-webkit-scrollbar-thumb { background: #a6b77c; }
+
+@media (max-width: 767.98px) {
+  .brand-panel.glass-panel { padding: .5rem 1.75rem .5rem .65rem; border-radius: 1.75rem; }
+  .brand-mark { width: 2.5rem; height: 2.5rem; }
+  .brand-panel::after { width: 1.5rem; height: 2rem; }
+  #quick-controls { gap: .4rem; }
+  #quick-controls button { border-radius: 1rem; }
+  .cam-btn.glass-dark { padding: .35rem .7rem; }
+  #nav-dock { padding: .4rem; gap: .25rem; border-radius: 1.65rem; }
+  #nav-dock::before, #nav-dock::after { display: none; }
+  #nav-dock .nav-btn { border-radius: 1rem; }
+  #nav-dock .nav-btn + .nav-btn::before { display: none; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .brand-panel.glass-panel { padding: .4rem .65rem; border-radius: 1.5rem; }
+  .brand-mark { width: 2rem; height: 2rem; }
+  .brand-panel::after { display: none; }
+  #nav-dock { padding: .375rem; border-radius: 1.25rem; }
+  #nav-dock::before, #nav-dock::after, #nav-dock .nav-btn + .nav-btn::before { display: none; }
+}

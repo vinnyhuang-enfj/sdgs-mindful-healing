@@ -3,16 +3,60 @@ function buildForestScene(scene, smallDevice) {
   let seed = 24816;
   const random = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
   const material = color => new THREE.MeshStandardMaterial({ color, roughness: 0.92 });
-  const leafMaterials = [0x497a31, 0x659b38, 0x88b943, 0xa6c956].map(material);
-  const bark = material(0x816044);
-  const stone = material(0x979684);
-  const moss = material(0x7eaa49);
+  const leafMaterials = [0x2e642c, 0x4e872c, 0x77a63c, 0x9db94e].map(material);
+  const bark = material(0x917149);
+  const stone = material(0x8d9482);
+  const moss = material(0x6c943e);
   const sphere = new THREE.SphereGeometry(1, 12, 9);
   const rockShape = new THREE.IcosahedronGeometry(1, 1);
   const cylinder = new THREE.CylinderGeometry(0.65, 1, 1, 9);
   const rootShape = new THREE.CylinderGeometry(0.035, 1, 1, 9);
   const staticMeshes = [];
   const ripples = [];
+
+  // 程序化樹皮、木紋與織紋，不增加外部圖片下載。
+  const barkCanvas = document.createElement('canvas');
+  barkCanvas.width = 128; barkCanvas.height = 512;
+  const barkCtx = barkCanvas.getContext('2d');
+  barkCtx.fillStyle = '#b29a75'; barkCtx.fillRect(0, 0, 128, 512);
+  for (let i = 0; i < 60; i++) {
+    const x = i * 2.2;
+    barkCtx.strokeStyle = i % 3 ? '#80684980' : '#e0cc9b80';
+    barkCtx.lineWidth = i % 4 === 0 ? 3 : 1;
+    barkCtx.beginPath(); barkCtx.moveTo(x, 0);
+    barkCtx.bezierCurveTo(x + 8, 160, x - 9, 350, x + 3, 512); barkCtx.stroke();
+  }
+  bark.map = new THREE.CanvasTexture(barkCanvas);
+  bark.map.encoding = THREE.sRGBEncoding;
+  bark.bumpMap = bark.map; bark.bumpScale = 0.08;
+
+  const woodCanvas = document.createElement('canvas');
+  woodCanvas.width = woodCanvas.height = 512;
+  const woodCtx = woodCanvas.getContext('2d');
+  woodCtx.fillStyle = '#dcb783'; woodCtx.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 110; i++) {
+    const y = i * 4.7;
+    woodCtx.strokeStyle = i % 4 ? '#a8754140' : '#fff0c960';
+    woodCtx.beginPath(); woodCtx.moveTo(0, y);
+    woodCtx.bezierCurveTo(170, y + Math.sin(i) * 6, 340, y - 5, 512, y); woodCtx.stroke();
+  }
+  for (let y = 64; y < 512; y += 64) {
+    woodCtx.fillStyle = '#8f633b70'; woodCtx.fillRect(0, y, 512, 2);
+  }
+  const woodTexture = new THREE.CanvasTexture(woodCanvas);
+  woodTexture.encoding = THREE.sRGBEncoding;
+  const linenCanvas = document.createElement('canvas');
+  linenCanvas.width = linenCanvas.height = 64;
+  const linenCtx = linenCanvas.getContext('2d');
+  linenCtx.fillStyle = '#eee4cc'; linenCtx.fillRect(0, 0, 64, 64);
+  linenCtx.strokeStyle = '#cabc9e'; linenCtx.lineWidth = 1;
+  for (let i = 0; i < 64; i += 4) {
+    linenCtx.beginPath(); linenCtx.moveTo(i, 0); linenCtx.lineTo(i, 64);
+    linenCtx.moveTo(0, i); linenCtx.lineTo(64, i); linenCtx.stroke();
+  }
+  const linenTexture = new THREE.CanvasTexture(linenCanvas);
+  linenTexture.wrapS = linenTexture.wrapT = THREE.RepeatWrapping;
+  linenTexture.repeat.set(16, 16);
 
   function oval(parent, geometry, mat, x, y, z, sx, sy, sz) {
     const mesh = new THREE.Mesh(geometry, mat);
@@ -41,10 +85,10 @@ function buildForestScene(scene, smallDevice) {
   const groundCanvas = document.createElement('canvas');
   groundCanvas.width = groundCanvas.height = 512;
   const groundCtx = groundCanvas.getContext('2d');
-  groundCtx.fillStyle = '#86ae50';
+  groundCtx.fillStyle = '#6b943c';
   groundCtx.fillRect(0, 0, 512, 512);
   for (let i = 0; i < 14000; i++) {
-    groundCtx.strokeStyle = ['#759b42', '#a5bd64', '#b6c978', '#6f983e'][i % 4];
+    groundCtx.strokeStyle = ['#4f7e30', '#8ba94a', '#afbd60', '#5c8735'][i % 4];
     const x = random() * 512, y = random() * 512;
     groundCtx.beginPath();
     groundCtx.moveTo(x, y);
@@ -52,6 +96,7 @@ function buildForestScene(scene, smallDevice) {
     groundCtx.stroke();
   }
   const groundTexture = new THREE.CanvasTexture(groundCanvas);
+  groundTexture.encoding = THREE.sRGBEncoding;
   groundTexture.wrapS = groundTexture.wrapT = THREE.RepeatWrapping;
   groundTexture.repeat.set(14, 14);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(100, 100), new THREE.MeshStandardMaterial({ map: groundTexture, roughness: 1 }));
@@ -60,7 +105,10 @@ function buildForestScene(scene, smallDevice) {
   ground.receiveShadow = true;
   scene.add(ground);
 
-  const rug = new THREE.Mesh(new THREE.CylinderGeometry(2.65, 2.65, 0.055, 64), material(0xfff0d5));
+  const deck = new THREE.Mesh(new THREE.CylinderGeometry(3.05, 3.05, 0.08, 80), new THREE.MeshStandardMaterial({ map: woodTexture, roughness: 0.8 }));
+  deck.position.set(0.3, -0.035, 0.7); deck.scale.set(1.25, 1, 1.08);
+  deck.receiveShadow = true; scene.add(deck);
+  const rug = new THREE.Mesh(new THREE.CylinderGeometry(2.65, 2.65, 0.055, 64), new THREE.MeshStandardMaterial({ color: 0xfff0d5, bumpMap: linenTexture, bumpScale: 0.025, roughness: 1 }));
   rug.position.set(0.3, 0.015, 0.7);
   rug.scale.set(1.25, 1, 1.08);
   rug.receiveShadow = true;
@@ -93,6 +141,12 @@ function buildForestScene(scene, smallDevice) {
       const yLeaf = i === 0 ? height * 0.23 : (i % 3) * height * 0.08;
       branch(group, [0.12, height * 0.5, 0], [xLeaf, height * 0.68 + yLeaf, zLeaf], width * 0.3);
       oval(crown, sphere, leafMaterials[i % 4], xLeaf, yLeaf, zLeaf, height * 0.26, height * 0.17, height * 0.24);
+    }
+    for (let i = 0; i < (smallDevice ? 14 : 26); i++) {
+      const angle = i * 2.4;
+      const spread = height * (0.21 + (i % 3) * 0.045);
+      const leaf = oval(crown, sphere, leafMaterials[i % 4], Math.cos(angle) * spread, (i % 4) * height * 0.065, Math.sin(angle) * spread, height * 0.07, height * 0.025, height * 0.04);
+      leaf.rotation.z = Math.sin(angle) * 0.5;
     }
     group.add(crown);
     scene.add(group);
@@ -129,6 +183,7 @@ function buildForestScene(scene, smallDevice) {
     waterCtx.beginPath(); waterCtx.moveTo(x, y); waterCtx.lineTo(x + 8 + random() * 25, y); waterCtx.stroke();
   }
   const waterTexture = new THREE.CanvasTexture(waterCanvas);
+  waterTexture.encoding = THREE.sRGBEncoding;
   waterTexture.wrapS = waterTexture.wrapT = THREE.RepeatWrapping;
   waterTexture.repeat.set(1, 5);
   const waterMat = new THREE.MeshStandardMaterial({ map: waterTexture, color: 0xa1e9de, metalness: 0.15, roughness: 0.25, transparent: true, opacity: 0.92 });
@@ -227,6 +282,35 @@ function buildForestScene(scene, smallDevice) {
     }
   }
 
+  // 前景繡球花與林間石燈，留出動物及中央療癒區的視線。
+  const hydrangeaColors = [material(0xb6a0de), material(0xe0a6c9), material(0x8eabd4)];
+  [[-6.4, 5.5], [6.8, 5.4], [-7.1, 1.5], [7.5, 1], [-5, -5.3], [4, -5.5]].forEach(([x, z], bushIndex) => {
+    for (let i = 0; i < 9; i++) {
+      const angle = i * 2.4;
+      const leaf = oval(scene, sphere, leafMaterials[i % 3], x + Math.cos(angle) * 0.4, 0.25, z + Math.sin(angle) * 0.4, 0.4, 0.09, 0.19);
+      leaf.rotation.z = Math.sin(angle) * 0.4;
+    }
+    for (let head = 0; head < 3; head++) {
+      const hx = x + Math.cos(head * 2.1) * 0.3, hz = z + Math.sin(head * 2.1) * 0.3;
+      const hy = 0.55 + head * 0.12;
+      for (let i = 0; i < 24; i++) {
+        const angle = i * 2.4, radius = Math.sqrt(i / 24) * 0.32;
+        oval(scene, sphere, hydrangeaColors[(bushIndex + head) % 3], hx + Math.cos(angle) * radius, hy + Math.sqrt(0.11 - radius * radius) * 0.65, hz + Math.sin(angle) * radius, 0.095, 0.065, 0.095);
+      }
+    }
+  });
+  const lantern = new THREE.Group(); lantern.position.set(-6.6, 0, 1.5);
+  oval(lantern, cylinder, stone, 0, 0.16, 0, 0.4, 0.3, 0.4);
+  oval(lantern, cylinder, stone, 0, 0.65, 0, 0.18, 0.8, 0.18);
+  oval(lantern, cylinder, stone, 0, 1.08, 0, 0.52, 0.12, 0.52);
+  const lanternGlow = new THREE.MeshStandardMaterial({ color: 0xffe7aa, emissive: 0xffb73d, emissiveIntensity: 0.75 });
+  oval(lantern, new THREE.BoxGeometry(1, 1, 1), lanternGlow, 0, 1.4, 0, 0.43, 0.5, 0.43);
+  for (const x of [-0.27, 0.27]) for (const z of [-0.27, 0.27]) {
+    oval(lantern, cylinder, bark, x, 1.4, z, 0.045, 0.6, 0.045);
+  }
+  oval(lantern, new THREE.ConeGeometry(1, 1, 8), stone, 0, 1.83, 0, 0.7, 0.35, 0.7);
+  scene.add(lantern);
+
   // 圖中的鹿、兔子與藍色小鳥，皆為可隨鏡頭旋轉的立體模型。
   const deer = new THREE.Group();
   const deerHead = new THREE.Group();
@@ -295,7 +379,7 @@ function buildForestScene(scene, smallDevice) {
   const beamCanvas = document.createElement('canvas'); beamCanvas.width = 64; beamCanvas.height = 128;
   const beamCtx = beamCanvas.getContext('2d');
   const gradient = beamCtx.createLinearGradient(0, 0, 64, 0);
-  gradient.addColorStop(0, 'rgba(255,246,184,0)'); gradient.addColorStop(0.5, 'rgba(255,246,184,0.045)'); gradient.addColorStop(1, 'rgba(255,246,184,0)');
+  gradient.addColorStop(0, 'rgba(255,235,158,0)'); gradient.addColorStop(0.5, 'rgba(255,235,158,0.18)'); gradient.addColorStop(1, 'rgba(255,235,158,0)');
   beamCtx.fillStyle = gradient; beamCtx.fillRect(0, 0, 64, 128);
   const beamMat = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(beamCanvas), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
   const sunbeams = new THREE.Group();
@@ -314,6 +398,8 @@ function buildForestScene(scene, smallDevice) {
     bird,
     bunny,
     deer,
+    woodTexture,
+    linenTexture,
     sunbeams,
     update(time) {
       if (reduceMotion) return;

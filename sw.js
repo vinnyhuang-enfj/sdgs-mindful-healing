@@ -6,7 +6,7 @@
  * - 外部 CDN / Google Fonts：Stale-While-Revalidate
  * 每次發佈新版請修改 CACHE_VERSION，舊快取會在 activate 時自動清除。
  * ========================================================================= */
-const CACHE_VERSION = 'v1.6.1-bird-dialogue-right';
+const CACHE_VERSION = 'v1.7.2-sunlit-forest';
 const APP_CACHE = `mood-app-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `mood-runtime-${CACHE_VERSION}`;
 
@@ -15,6 +15,7 @@ const APP_SHELL = [
   './',
   './index.html',
   './forest-scene.js',
+  './forest-theme.css',
   './manifest.webmanifest',
   './icons/favicon.svg',
   './icons/bluebird.svg',

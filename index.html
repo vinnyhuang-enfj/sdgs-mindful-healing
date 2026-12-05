@@ -306,6 +306,7 @@
       #btn-install { display: none !important; }
     }
   </style>
+  <link rel="stylesheet" href="forest-theme.css" />
 </head>
 <body class="text-stone-800">
 
@@ -316,11 +317,36 @@
   <header id="app-header" class="fixed top-3 left-3 right-3 z-20 pointer-events-none flex flex-col gap-2">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <!-- Brand / Title Pill -->
-      <div class="glass-panel pointer-events-auto rounded-2xl px-3.5 py-2 flex items-center gap-2.5 max-w-full">
-        <span class="text-xl" aria-hidden="true">🌳</span>
+      <div class="brand-panel glass-panel pointer-events-auto rounded-2xl px-3.5 py-2 flex items-center gap-2.5 max-w-full">
+        <svg class="brand-mark" viewBox="0 0 80 80" aria-hidden="true">
+          <defs>
+            <linearGradient id="tree-leaves" x2=".3" y2="1"><stop stop-color="#b7dc58"/><stop offset="1" stop-color="#367b35"/></linearGradient>
+            <linearGradient id="bowl-gold" x2=".3" y2="1"><stop stop-color="#ffe59b"/><stop offset=".5" stop-color="#dfac35"/><stop offset="1" stop-color="#906014"/></linearGradient>
+            <symbol id="forest-bowl" viewBox="0 0 40 40">
+              <ellipse cx="19" cy="34" rx="12" ry="2" fill="#6f652b" opacity=".2"/>
+              <path d="M4 16Q4 33 19 34Q34 33 34 16Z" fill="url(#bowl-gold)" stroke="#946316" stroke-width="1.3"/>
+              <ellipse cx="19" cy="16" rx="15" ry="5" fill="#997019" stroke="#ffe59c" stroke-width="2"/>
+              <path d="M20 14L36 5" stroke="#a36b23" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M10 22Q11 28 16 29" fill="none" stroke="#fff1ba" stroke-width="2" stroke-linecap="round"/>
+            </symbol>
+            <symbol id="forest-wind" viewBox="0 0 40 40">
+              <g fill="none" stroke="#2baac2" stroke-width="2.8" stroke-linecap="round">
+                <path d="M4 14h22c9 0 8-11 1-10-4 0-5 4-3 6M2 22h30c8 0 7 10 1 10-3 0-5-2-4-5M7 30h11c6 0 6 7 1 7"/>
+              </g>
+            </symbol>
+          </defs>
+          <ellipse cx="40" cy="74" rx="29" ry="4" fill="#b5cb79" opacity=".65"/>
+          <path d="M34 73l3-27-12-11 4-4 12 10 11-12 4 4-12 15 3 25z" fill="#8c6335"/>
+          <path d="M39 72l2-28 4 3 2 25z" fill="#b28a4e"/>
+          <g fill="url(#tree-leaves)" stroke="#5b9238" stroke-width=".5">
+            <path d="M12 46C1 34 12 21 24 25c-1-14 18-19 25-10 13-8 27 3 22 14 13 10 5 25-8 24-8 11-23 10-28 2-10 6-23 3-23-9z"/>
+            <path d="M21 26C14 15 27 7 35 12 40 0 57 5 56 15 68 15 70 29 59 33 45 39 30 36 21 26z"/>
+          </g>
+          <path d="M21 20q7-8 13-4m4-5q7-6 12 0M12 36q5-8 12-5" fill="none" stroke="#d0eb7c" stroke-width="4" stroke-linecap="round"/>
+        </svg>
         <div class="leading-tight">
           <h1 class="text-sm sm:text-base font-extrabold text-stone-800 tracking-wide">森林療癒・心情溫度計與正念療癒空間</h1>
-          <p class="header-sub font-light text-[17.6px] text-stone-500 hidden sm:block">點擊螢幕、人物、橘貓、頌缽或家電互動｜拖曳旋轉・滾輪/雙指縮放</p>
+          <p class="header-sub font-light text-[17.6px] text-stone-500 hidden sm:block">點擊螢幕、人物、動物、頌缽或家電互動｜拖曳旋轉・滾輪/雙指縮放</p>
         </div>
       </div>
 
@@ -350,10 +376,10 @@
 
     <!-- Camera Presets Strip (Scrollable on small screens) -->
     <div class="flex items-center gap-1.5 overflow-x-auto pb-1 pointer-events-auto no-scrollbar">
-      <button onclick="focusCamera('panorama')" class="cam-btn glass-dark text-amber-100 hover:bg-stone-800 text-xs px-3 py-1.5 rounded-full whitespace-nowrap transition">🌳 森林全景</button>
+      <button onclick="focusCamera('panorama')" aria-pressed="true" class="cam-btn glass-dark text-amber-100 hover:bg-stone-800 text-xs px-3 py-1.5 rounded-full whitespace-nowrap transition">🌳 森林全景</button>
       <button onclick="focusCamera('tv')" class="cam-btn glass-dark text-stone-100 hover:bg-stone-800 text-xs px-3 py-1.5 rounded-full whitespace-nowrap transition">📺 心情溫度計電視</button>
-      <button onclick="focusCamera('breath')" class="cam-btn glass-dark text-stone-100 hover:bg-stone-800 text-xs px-3 py-1.5 rounded-full whitespace-nowrap transition">🫧 正念呼吸角</button>
-      <button onclick="focusCamera('bowl')" class="cam-btn glass-dark text-stone-100 hover:bg-stone-800 text-xs px-3 py-1.5 rounded-full whitespace-nowrap transition">🔔 頌缽療癒桌</button>
+      <button onclick="focusCamera('breath')" class="cam-btn glass-dark text-stone-100 hover:bg-stone-800 text-xs px-3 py-1.5 rounded-full whitespace-nowrap transition">🪷 正念呼吸角</button>
+      <button onclick="focusCamera('bowl')" class="cam-btn glass-dark text-stone-100 hover:bg-stone-800 text-xs px-3 py-1.5 rounded-full whitespace-nowrap transition"><svg class="forest-icon" aria-hidden="true"><use href="#forest-bowl"/></svg>頌缽療癒桌</button>
       <button onclick="focusCamera('sofa')" class="cam-btn glass-dark text-stone-100 hover:bg-stone-800 text-xs px-3 py-1.5 rounded-full whitespace-nowrap transition">🛋️ 沙發談心區</button>
     </div>
   </header>
@@ -607,13 +633,13 @@
       <span>🌡️</span><span>心情溫度計</span>
     </button>
     <button onclick="togglePanel('breath')" id="nav-breath" class="nav-btn flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-normal text-stone-700 hover:bg-teal-100/80 transition whitespace-nowrap">
-      <span>🫧</span><span>調整呼吸</span>
+      <svg class="forest-icon" aria-hidden="true"><use href="#forest-wind"/></svg><span>調整呼吸</span>
     </button>
     <button onclick="togglePanel('bowl')" id="nav-bowl" class="nav-btn flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-normal text-stone-700 hover:bg-amber-100/80 transition whitespace-nowrap">
-      <span>🔔</span><span>頌缽音療</span>
+      <svg class="forest-icon" aria-hidden="true"><use href="#forest-bowl"/></svg><span>頌缽音療</span>
     </button>
     <button onclick="togglePanel('env')" id="nav-env" class="nav-btn flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-normal text-stone-700 hover:bg-stone-200/80 transition whitespace-nowrap">
-      <span>🎛️</span><span class="hidden sm:inline">聲景與環境</span><span class="sm:hidden">環境</span>
+      <span>🏞️</span><span class="hidden sm:inline">聲景與環境</span><span class="sm:hidden">環境</span>
     </button>
   </nav>
 
@@ -1022,8 +1048,9 @@
       renderer.setPixelRatio(getResponsivePixelRatio());
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputEncoding = THREE.sRGBEncoding;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.05;
+      renderer.toneMappingExposure = 1.0;
       container.appendChild(renderer.domElement);
 
       controls = new THREE.OrbitControls(camera, renderer.domElement);
@@ -1076,7 +1103,7 @@
     }
 
     function buildLightsAndSky() {
-      hemiLight = new THREE.HemisphereLight(0xfff8dd, 0x637e3e, 0.95);
+      hemiLight = new THREE.HemisphereLight(0xfff6db, 0x3e633b, 0.7);
       scene.add(hemiLight);
 
       dirLight = new THREE.DirectionalLight(0xfff1d6, 1.15);
@@ -1113,12 +1140,12 @@
     }
 
     function buildFurniture() {
-      const woodMat = new THREE.MeshStandardMaterial({ color: 0xe4bc83, roughness: 0.75 });
+      const woodMat = new THREE.MeshStandardMaterial({ map: forest.woodTexture, roughness: 0.75 });
       const darkWoodMat = new THREE.MeshStandardMaterial({ color: 0x7f5539, roughness: 0.65 });
 
       // 1. L-Shaped Fabric Sofa
       const sofaGroup = new THREE.Group();
-      const sofaMat = new THREE.MeshStandardMaterial({ color: 0xfff1d8, roughness: 0.92 });
+      const sofaMat = new THREE.MeshStandardMaterial({ color: 0xfff1d8, roughness: 0.92, bumpMap: forest.linenTexture, bumpScale: 0.018 });
       const seatMain = new THREE.Mesh(softBoxGeometry(3.8, 0.45, 1.15), sofaMat);
       seatMain.position.set(0.5, 0.35, 2.8);
       seatMain.castShadow = true; seatMain.receiveShadow = true;
@@ -1136,7 +1163,7 @@
       sofaGroup.add(chaise);
 
       // Throw Pillows
-      const pillowColors = [0xd97706, 0x0d9488, 0xf59e0b];
+      const pillowColors = [0x8fa855, 0xb9c879, 0x6f8c45];
       pillowColors.forEach((col, i) => {
         const p = new THREE.Mesh(softBoxGeometry(0.42, 0.42, 0.16), new THREE.MeshStandardMaterial({ color: col, roughness: 0.9 }));
         p.position.set(-0.8 + i * 1.15, 0.76, 3.0);
@@ -1146,7 +1173,7 @@
       });
 
       // Throw Blanket draped on chaise
-      const blanket = new THREE.Mesh(softBoxGeometry(1.18, 0.08, 0.7), new THREE.MeshStandardMaterial({ color: 0xe8bc73, roughness: 0.95 }));
+      const blanket = new THREE.Mesh(softBoxGeometry(1.18, 0.08, 0.7), new THREE.MeshStandardMaterial({ color: 0xe5d7b7, roughness: 0.95 }));
       blanket.position.set(2.35, 0.59, 1.8);
       sofaGroup.add(blanket);
       scene.add(sofaGroup);
@@ -1206,7 +1233,7 @@
         new THREE.Vector2(0.11, 0.07),
         new THREE.Vector2(0.0, 0.07)
       ];
-      const bowlMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, roughness: 0.26, metalness: 0.85 });
+      const bowlMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, roughness: 0.3, metalness: 0.55 });
       const bowlMesh = new THREE.Mesh(new THREE.LatheGeometry(bowlPts, 36), bowlMat);
       bowlMesh.castShadow = true;
       singingBowlGroup.add(bowlMesh);
@@ -1394,13 +1421,14 @@
       tvCanvas.width = 1024; tvCanvas.height = 576;
       tvCtx = tvCanvas.getContext('2d');
       tvTexture = new THREE.CanvasTexture(tvCanvas);
+      tvTexture.encoding = THREE.sRGBEncoding;
 
-      const tvFrame = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.85, 0.1), new THREE.MeshStandardMaterial({ color: 0x526144, roughness: 0.5 }));
+      const tvFrame = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.85, 0.1), new THREE.MeshStandardMaterial({ map: forest.woodTexture, color: 0xbd995f, roughness: 0.5 }));
       tvFrame.position.set(0, 1.95, -4.46);
       tvFrame.castShadow = true;
       scene.add(tvFrame);
 
-      const tvScreen = new THREE.Mesh(new THREE.PlaneGeometry(3.04, 1.7), new THREE.MeshBasicMaterial({ map: tvTexture }));
+      const tvScreen = new THREE.Mesh(new THREE.PlaneGeometry(3.04, 1.7), new THREE.MeshBasicMaterial({ map: tvTexture, toneMapped: false }));
       tvScreen.position.set(0, 1.95, -4.405);
       scene.add(tvScreen);
       registerInteractive(tvScreen, 'tv', '心情溫度計智慧電視');
@@ -1410,11 +1438,12 @@
       envCanvas.width = 512; envCanvas.height = 384;
       envCtx = envCanvas.getContext('2d');
       envTexture = new THREE.CanvasTexture(envCanvas);
+      envTexture.encoding = THREE.sRGBEncoding;
 
-      const envFrame = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.15, 0.06), new THREE.MeshStandardMaterial({ color: 0x292524 }));
+      const envFrame = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.15, 0.06), new THREE.MeshStandardMaterial({ map: forest.woodTexture, color: 0xbd995f }));
       envFrame.position.set(-2.65, 1.72, -4.52);
       scene.add(envFrame);
-      const envScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.05), new THREE.MeshBasicMaterial({ map: envTexture }));
+      const envScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.05), new THREE.MeshBasicMaterial({ map: envTexture, toneMapped: false }));
       envScreen.position.set(-2.65, 1.72, -4.485);
       scene.add(envScreen);
       registerInteractive(envScreen, 'env-display', '身心節律與森林環境螢幕');
@@ -1424,11 +1453,12 @@
       oscCanvas.width = 512; oscCanvas.height = 320;
       oscCtx = oscCanvas.getContext('2d');
       oscTexture = new THREE.CanvasTexture(oscCanvas);
+      oscTexture.encoding = THREE.sRGBEncoding;
 
-      const oscFrame = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.88, 0.06), new THREE.MeshStandardMaterial({ color: 0x292524 }));
+      const oscFrame = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.88, 0.06), new THREE.MeshStandardMaterial({ map: forest.woodTexture, color: 0xbd995f }));
       oscFrame.position.set(2.45, 2.05, -4.52);
       scene.add(oscFrame);
-      const oscScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 0.78), new THREE.MeshBasicMaterial({ map: oscTexture }));
+      const oscScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 0.78), new THREE.MeshBasicMaterial({ map: oscTexture, toneMapped: false }));
       oscScreen.position.set(2.45, 2.05, -4.485);
       scene.add(oscScreen);
       registerInteractive(oscScreen, 'osc-display', '頌缽聲學示波器');
@@ -2030,8 +2060,8 @@
     function setAtmosphere(mode) {
       appState.atmosphere = mode;
       const presets = {
-        morning:   { sky: 0xd6e9b7, fog: 0xdce5b3, dir: 0xffedbd, dirInt: 1.2, hemi: 0.85, lamp: 0.5 },
-        afternoon: { sky: 0xc0dfca, fog: 0xd3e5c6, dir: 0xfff8e5, dirInt: 1.35, hemi: 0.9, lamp: 0.3 },
+        morning:   { sky: 0xb9d6a7, fog: 0xc7d6a3, dir: 0xffdf9c, dirInt: 1.65, hemi: 0.55, lamp: 0.5 },
+        afternoon: { sky: 0xb3d6c8, fog: 0xc6dac1, dir: 0xfff1cd, dirInt: 1.5, hemi: 0.7, lamp: 0.3 },
         sunset:    { sky: 0xfb923c, fog: 0xffedd5, dir: 0xfdba74, dirInt: 1.0, hemi: 0.65, lamp: 1.1 },
         night:     { sky: 0x0f172a, fog: 0x1e293b, dir: 0x93c5fd, dirInt: 0.25, hemi: 0.3, lamp: 1.6 }
       };
@@ -2124,6 +2154,9 @@
     function focusCamera(presetKey) {
       const p = CAMERA_PRESETS[presetKey];
       if (!p) return;
+      document.querySelectorAll('.cam-btn').forEach(button => {
+        button.setAttribute('aria-pressed', button.getAttribute('onclick') === `focusCamera('${presetKey}')`);
+      });
       const view = getCameraView(p);
       camLerp = {
         startPos: camera.position.clone(),
