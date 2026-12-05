@@ -244,10 +244,10 @@ function buildForestScene(scene, smallDevice) {
   });
   for (let i = 0; i < 9; i++) oval(deer, sphere, cream, -0.12 + (i % 3) * 0.17, 0.66 + Math.floor(i / 3) * 0.07, 0.205, 0.035, 0.025, 0.014);
   oval(deer, sphere, cream, 0.45, 0.75, 0, 0.1, 0.08, 0.08);
-  // 頭頸以頸部為軸轉向右前方，保留身體與站立位置。
+  // 頭頸回正，讓身體與頭部一同朝向右前方。
   deerHead.children.forEach(part => part.position.sub(deerHead.position));
-  deerHead.rotation.y = 2.4;
-  deer.position.set(-6.2, 0.03, -0.5); deer.rotation.y = -0.3; scene.add(deer);
+  deerHead.rotation.y = 0;
+  deer.position.set(-6.2, 0.03, -0.5); deer.rotation.y = 2.1; scene.add(deer);
 
   const bunny = new THREE.Group(), white = material(0xfff7e9), pink = material(0xe9b3b2);
   oval(bunny, sphere, white, 0, 0.26, 0, 0.22, 0.28, 0.2);
