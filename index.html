@@ -1546,7 +1546,7 @@
       scene.add(charLeLe);
       registerInteractive(charLeLe, 'lele', '覺音（頌缽音療師）');
 
-      // 4. 麻糬 (Healing Orange Cat) curled on Rug edge
+      // 4. 慵然 (Healing Orange Cat) curled on Rug edge
       catMochi = new THREE.Group();
       const catMat = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.85 });
       const catBody = new THREE.Mesh(new THREE.SphereGeometry(0.22, 18, 16), catMat);
@@ -1576,7 +1576,7 @@
       catMochi.position.set(-1.35, 0.03, -0.05);
       catMochi.rotation.y = 0.6;
       scene.add(catMochi);
-      registerInteractive(catMochi, 'cat', '麻糬（療癒橘貓）');
+      registerInteractive(catMochi, 'cat', '慵然（療癒橘貓）');
     }
 
     // =========================================================================
@@ -1817,7 +1817,7 @@
       } else if (id === 'cat') {
         playCatPurr();
         const q = CAT_QUOTES[Math.floor(Math.random() * CAT_QUOTES.length)];
-        showDialogue('🐱', '麻糬', '森林療癒橘貓', q, []);
+        showDialogue('🐱', '慵然', '森林療癒橘貓', q, []);
       } else if (id === 'bird') {
         const q = BIRD_QUOTES[Math.floor(Math.random() * BIRD_QUOTES.length)];
         showDialogue('🐦', '悠遊', '森林自在藍鳥', q, []);
