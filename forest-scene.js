@@ -282,7 +282,7 @@ function buildForestScene(scene, smallDevice) {
     }
   }
 
-  // 前景繡球花與林間石燈，留出動物及中央療癒區的視線。
+  // 前景繡球花，留出動物及中央療癒區的視線。
   const hydrangeaColors = [material(0xb6a0de), material(0xe0a6c9), material(0x8eabd4)];
   [[-6.4, 5.5], [6.8, 5.4], [-7.1, 1.5], [7.5, 1], [-5, -5.3], [4, -5.5]].forEach(([x, z], bushIndex) => {
     for (let i = 0; i < 9; i++) {
@@ -299,18 +299,6 @@ function buildForestScene(scene, smallDevice) {
       }
     }
   });
-  const lantern = new THREE.Group(); lantern.position.set(-6.6, 0, 1.5);
-  oval(lantern, cylinder, stone, 0, 0.16, 0, 0.4, 0.3, 0.4);
-  oval(lantern, cylinder, stone, 0, 0.65, 0, 0.18, 0.8, 0.18);
-  oval(lantern, cylinder, stone, 0, 1.08, 0, 0.52, 0.12, 0.52);
-  const lanternGlow = new THREE.MeshStandardMaterial({ color: 0xffe7aa, emissive: 0xffb73d, emissiveIntensity: 0.75 });
-  oval(lantern, new THREE.BoxGeometry(1, 1, 1), lanternGlow, 0, 1.4, 0, 0.43, 0.5, 0.43);
-  for (const x of [-0.27, 0.27]) for (const z of [-0.27, 0.27]) {
-    oval(lantern, cylinder, bark, x, 1.4, z, 0.045, 0.6, 0.045);
-  }
-  oval(lantern, new THREE.ConeGeometry(1, 1, 8), stone, 0, 1.83, 0, 0.7, 0.35, 0.7);
-  scene.add(lantern);
-
   // 圖中的鹿、兔子與藍色小鳥，皆為可隨鏡頭旋轉的立體模型。
   const deer = new THREE.Group();
   const deerHead = new THREE.Group();
