@@ -1539,12 +1539,12 @@
       scene.add(charAMing);
       registerInteractive(charAMing, 'aming', '阿明（正念呼吸教練）');
 
-      // 3. 樂樂 (Singing Bowl Sound Therapist) beside Coffee Table
+      // 3. 覺音 (Singing Bowl Sound Therapist) beside Coffee Table
       charLeLe = createCharacter({ shirtColor: 0x8b5cf6, pantsColor: 0x57534e, hairColor: 0x451a03 });
       charLeLe.position.set(1.55, 0.02, 0.58);
       charLeLe.rotation.y = -Math.PI / 2;
       scene.add(charLeLe);
-      registerInteractive(charLeLe, 'lele', '樂樂（頌缽音療師）');
+      registerInteractive(charLeLe, 'lele', '覺音（頌缽音療師）');
 
       // 4. 麻糬 (Healing Orange Cat) curled on Rug edge
       catMochi = new THREE.Group();
@@ -1810,7 +1810,7 @@
       } else if (id === 'lele') {
         focusCamera('bowl');
         strikeSingingBowl();
-        showDialogue('🎵', '樂樂', '頌缽音療師', '聽聽看這聲頌缽的泛音餘韻……把注意力放在聲音從響亮到緩緩消失的過程，讓緊繃的思緒跟著音波一起散開。', [
+        showDialogue('🎵', '覺音', '頌缽音療師', '聽聽看這聲頌缽的泛音餘韻……把注意力放在聲音從響亮到緩緩消失的過程，讓緊繃的思緒跟著音波一起散開。', [
           { label: '🔔 開啟頌缽面板', fn: () => openPanel('bowl') },
           { label: '🥁 再敲一聲', fn: () => strikeSingingBowl() }
         ]);
