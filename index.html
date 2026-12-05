@@ -520,7 +520,7 @@
         </div>
 
         <div class="bg-teal-50/80 border border-teal-200/70 rounded-2xl p-3 text-xs font-light text-teal-900 leading-relaxed">
-          💡 啟動後，森林樹下的<strong>正念呼吸光球</strong>與<strong>阿明</strong>會與您的吸氣、屏氣、吐氣節奏完全同步，並搭配 Tone.js 溫柔音訊引導。
+          💡 啟動後，森林樹下的<strong>正念呼吸光球</strong>與<strong>觀息</strong>會與您的吸氣、屏氣、吐氣節奏完全同步，並搭配 Tone.js 溫柔音訊引導。
         </div>
       </section>
 
@@ -1532,12 +1532,12 @@
       scene.add(charXiaoQing);
       registerInteractive(charXiaoQing, 'xiaoqing', '暖語（心理陪伴師）');
 
-      // 2. 阿明 (Mindful Breathing Coach) on Meditation Cushion
+      // 2. 觀息 (Mindful Breathing Coach) on Meditation Cushion
       charAMing = createCharacter({ shirtColor: 0x0d9488, pantsColor: 0x44403c, hairColor: 0x1c1917 });
       charAMing.position.set(-3.4, 0.05, -0.2);
       charAMing.rotation.y = Math.PI / 3;
       scene.add(charAMing);
-      registerInteractive(charAMing, 'aming', '阿明（正念呼吸教練）');
+      registerInteractive(charAMing, 'aming', '觀息（正念呼吸教練）');
 
       // 3. 覺音 (Singing Bowl Sound Therapist) beside Coffee Table
       charLeLe = createCharacter({ shirtColor: 0x8b5cf6, pantsColor: 0x57534e, hairColor: 0x451a03 });
@@ -1803,7 +1803,7 @@
         ]);
       } else if (id === 'aming') {
         focusCamera('breath');
-        showDialogue('🧘🏻‍♂️', '阿明', '正念呼吸教練', '歡迎來到樹下的呼吸角！把肩膀輕輕放下，跟著我與身旁的呼吸光球，一起吸氣、停留、緩慢吐氣。', [
+        showDialogue('🧘🏻‍♂️', '觀息', '正念呼吸教練', '歡迎來到樹下的呼吸角！把肩膀輕輕放下，跟著我與身旁的呼吸光球，一起吸氣、停留、緩慢吐氣。', [
           { label: '🫧 開啟呼吸引導', fn: () => openPanel('breath') },
           { label: '▶ 立即開始 4-7-8', fn: () => { openPanel('breath'); setBreathMode('478'); if (!appState.breathRunning) toggleBreathing(); } }
         ]);
@@ -1886,7 +1886,7 @@
       // Micro-actions
       const actions = [
         '喝一口溫熱的花草茶，感受杯子的溫度',
-        '跟著阿明完成 3 回合的 4-7-8 深呼吸',
+        '跟著觀息完成 3 回合的 4-7-8 深呼吸',
         '敲響一次 432Hz 頌缽，閉眼傾聽餘韻'
       ];
       const list = document.getElementById('micro-actions-list');

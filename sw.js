@@ -6,7 +6,7 @@
  * - 外部 CDN / Google Fonts：Stale-While-Revalidate
  * 每次發佈新版請修改 CACHE_VERSION，舊快取會在 activate 時自動清除。
  * ========================================================================= */
-const CACHE_VERSION = 'v1.7.5-jueyin-name';
+const CACHE_VERSION = 'v1.7.6-guanxi-name';
 const APP_CACHE = `mood-app-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `mood-runtime-${CACHE_VERSION}`;
 
