@@ -2,7 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "public",
-  "rewrites": [{ "source": "/admin/visitors", "destination": "/admin/visitors.html" }],
+  "functions": { "api/analytics.js": { "maxDuration": 30, "includeFiles": "lib/analytics/tw-postal.json" } },
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/analytics?path=:path*" },
+    { "source": "/admin/visitors", "destination": "/admin/visitors.html" }
+  ],
   "headers": [
     { "source": "/admin/:path*", "headers": [
       { "key": "Cache-Control", "value": "private, no-store" },

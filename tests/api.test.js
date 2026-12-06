@@ -11,7 +11,7 @@ test('HTTP API: opt-in, CSRF, origin, RBAC, CSV, retention settings and public p
   const { db, url } = await fixture(t);
   Object.assign(process.env, { TURSO_DATABASE_URL: url, VISITOR_ENVIRONMENT: 'test', VISITOR_ANALYTICS_ENABLED: 'true', VISITOR_SESSION_SECRET: 's'.repeat(40), VISITOR_IP_HASH_SECRET: 'h'.repeat(40), VISITOR_DATA_REGION_NOTICE: '本機隔離測試資料庫', VISITOR_STORE_RAW_IP: 'false' });
   delete process.env.VERCEL; delete process.env.VERCEL_ENV;
-  const { default: handler } = await import('../api/[...path].js');
+  const { default: handler } = await import('../api/analytics.js');
   const server = createServer(handler); await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   t.after(() => new Promise(resolve => server.close(resolve)));
   const origin = `http://127.0.0.1:${server.address().port}`; process.env.VISITOR_PUBLIC_ORIGIN = origin;

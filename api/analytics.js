@@ -7,7 +7,6 @@ import { cookie, cookies, visitor, signedVisitor, visitorCsrf, requireVisitor, s
 import { login, authorize, saveUser } from '../lib/analytics/admin-auth.js';
 import { report, filters, filterOptions, logs, csv } from '../lib/analytics/reports.js';
 
-export const maxDuration = 30;
 const json = (res, status, data) => { res.statusCode = status; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.end(JSON.stringify(data)); };
 async function bodyOf(req) {
   if (req.body && typeof req.body === 'object') {
