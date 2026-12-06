@@ -6,7 +6,7 @@ import { fixture } from './helpers.js';
 import { passwordHash } from '../lib/analytics/security.js';
 import { database } from '../lib/analytics/db.js';
 
-test('HTTP API: opt-in, CSRF, origin, RBAC, CSV, retention settings and public privacy', async t => {
+test('HTTP API: automatic visits, CSRF, origin, RBAC, CSV, retention settings and public privacy', async t => {
   t.after(() => database().close());
   const { db, url } = await fixture(t);
   Object.assign(process.env, { TURSO_DATABASE_URL: url, VISITOR_ENVIRONMENT: 'test', VISITOR_ANALYTICS_ENABLED: 'true', VISITOR_SESSION_SECRET: 's'.repeat(40), VISITOR_IP_HASH_SECRET: 'h'.repeat(40), VISITOR_DATA_REGION_NOTICE: '本機隔離測試資料庫', VISITOR_STORE_RAW_IP: 'false' });
@@ -28,21 +28,25 @@ test('HTTP API: opt-in, CSRF, origin, RBAC, CSV, retention settings and public p
   assert.equal((await client('visitors/count')).data.totalVisits, 0);
   assert.equal((await client('visitors/policy')).data.enabled, true);
   assert.equal(Object.keys(anonymous.values).length, 0);
-  assert.equal((await client('visitors/session', { consent: false }, anonymous)).status, 403);
-  assert.equal((await client('visitors/session', { consent: true }, anonymous, { purpose: 'prefetch' })).status, 403);
-  assert.equal((await client('visitors/session', { consent: true }, anonymous, { Origin: 'https://evil.example' })).status, 403);
-  const init = await client('visitors/session', { consent: true }, anonymous); anonymous.csrf = init.data.csrf;
+  assert.equal((await client('visitors/policy')).data.collectionMode, 'automatic');
+  anonymous.values.healing_statistics_preference = 'declined';
+  assert.equal((await client('visitors/session', {}, anonymous, { purpose: 'prefetch' })).status, 403);
+  assert.equal((await client('visitors/session', {}, anonymous, { Origin: 'https://evil.example' })).status, 403);
+  const init = await client('visitors/session', {}, anonymous); anonymous.csrf = init.data.csrf;
+  assert.equal(anonymous.values.healing_statistics_preference, '');
   assert.ok(anonymous.values.healing_visitor); assert.match(init.response.headers.get('set-cookie'), /HttpOnly; SameSite=Strict/);
   const requestId = randomUUID();
-  assert.equal((await client('visitors/track', { consent: true, request_id: requestId }, anonymous, { 'X-Visitor-CSRF': '' })).status, 403);
-  const tracked = await client('visitors/track', { consent: true, request_id: requestId, ip: '1.1.1.1', country: 'TW' }, anonymous);
+  assert.equal((await client('visitors/track', { request_id: requestId }, anonymous, { 'X-Visitor-CSRF': '' })).status, 403);
+  const tracked = await client('visitors/track', { request_id: requestId, ip: '1.1.1.1', country: 'TW' }, anonymous);
   assert.equal(tracked.data.totalVisits, 1); assert.equal(tracked.data.counted, true);
   assert.deepEqual(Object.keys(tracked.data).sort(), ['counted', 'totalVisits', 'updatedAt']);
-  assert.equal((await client('visitors/track', { consent: true, request_id: requestId }, anonymous)).data.counted, false);
+  assert.equal((await client('visitors/track', { request_id: requestId }, anonymous)).data.counted, false);
   const stored = (await db.execute('SELECT * FROM visitor_logs')).rows[0]; assert.equal(stored.ip_hash, null); assert.equal(stored.country_code, null); assert.equal(stored.ip_address_encrypted, null);
   assert.deepEqual(Object.keys((await client('visitors/count')).data).sort(), ['totalVisits', 'updatedAt']);
-  assert.equal((await client('visitors/opt-out', {}, anonymous)).status, 200);
-  assert.equal((await client('visitors/track', { consent: true, request_id: randomUUID() }, anonymous)).status, 403);
+  assert.equal((await client('visitors/track', { request_id: randomUUID() }, anonymous)).data.counted, false);
+  const secondBrowser = jar();
+  secondBrowser.csrf = (await client('visitors/session', {}, secondBrowser)).data.csrf;
+  assert.equal((await client('visitors/track', { request_id: randomUUID() }, secondBrowser)).data.totalVisits, 2);
   assert.equal((await client('admin/visitors/overview')).status, 401);
   for (const role of ['analyst', 'reviewer', 'exporter', 'admin']) {
     const state = jar(), login = await client('admin/login', { username: role, password: 'test-only-password-1234' }, state); assert.equal(login.status, 200); state.adminCsrf = login.data.csrf;
@@ -56,7 +60,7 @@ test('HTTP API: opt-in, CSRF, origin, RBAC, CSV, retention settings and public p
       assert.equal((await client('admin/visitors/settings', { enabled: false }, state, { 'X-CSRF-Token': '' })).status, 403);
       assert.equal((await client('admin/visitors/settings', { enabled: false }, state)).status, 200);
       assert.equal((await client('visitors/policy')).data.enabled, false);
-      assert.equal((await client('visitors/session', { consent: true }, jar())).status, 503);
+      assert.equal((await client('visitors/session', {}, jar())).status, 503);
       assert.equal((await client('admin/visitors/settings', { enabled: true }, state)).status, 200);
       for (const report of ['trends','countries','cities','districts','devices','software','sources','filters','audit','users']) assert.equal((await client('admin/visitors/'+report, null, state)).status, 200, report);
     }
@@ -70,5 +74,4 @@ test('HTTP API: opt-in, CSRF, origin, RBAC, CSV, retention settings and public p
   assert.equal((await client('admin/me', null, expiring)).status, 401);
   database().close();
   const outage = await client('visitors/count'); assert.equal(outage.status, 503); assert.match(outage.data.error, /統計服務暫時/);
-  assert.equal((await client('visitors/opt-out', {}, anonymous)).status, 200);
 });

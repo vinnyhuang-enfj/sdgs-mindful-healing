@@ -2,9 +2,9 @@
 
 ## 修改範圍
 
-需求依 Healing_Visitor_Analytics_System_Spec_V3.0.md。既有首頁只增加 load 後非同步載入 `visitor-counter.js`；未改森林、角色、文字、材質、鏡頭或原有 CSS。新卡片使用 Shadow DOM，只有統計設定與告知視窗接受操作。開啟原面板或角色對話時隱藏卡片，關閉後恢復；手機避開底部功能列。字級最小 16px。
+需求依 Healing_Visitor_Analytics_System_Spec_V3.0.md。既有首頁只增加 load 後非同步載入 `visitor-counter.js`；未改森林、角色、文字、材質、鏡頭或原有 CSS。新卡片使用 Shadow DOM，為純資訊卡，不含連結、按鈕或同意視窗，所有指標事件穿透至原場景。開啟原面板或角色對話時隱藏卡片，關閉後恢復；手機避開底部功能列。主要字級維持 16px；祝福文字依使用者要求為 14px 單行。
 
-使用者已同意在新卡片提供統計設定，未同意前不建立分析識別碼。原 service worker 僅增加新元件快取、版本更新及 `/api/`、`/admin/` 不快取規則，防止管理資料寫入離線快取或覆蓋首頁。
+依使用者最新要求，訪客統計採自動模式，取代規格初版的手動選擇流程。不讀取舊版 localStorage 允許／拒絕偏好，也不將自動模式描述成訪客曾主動點選同意。原 service worker 僅增加新元件快取、版本更新及 `/api/`、`/admin/` 不快取規則，防止管理資料寫入離線快取或覆蓋首頁。
 
 ## 入口
 
@@ -19,7 +19,7 @@
 
 Node.js 24，先 `npm ci`，再 `npm test`。測試只使用本機暫存 libSQL 資料庫。
 
-執行 `npm run build`、`node scripts/preview-local.js` 開啟隔離預覽。資料在被 git 忽略的 `.local/preview.db`，不讀正式設定檔，不連接 Turso。預覽帳號 `preview-admin`、密碼 `Local-preview-only-2026` 僅適用此隔離預覽，禁止移至正式環境。可在「統計設定」允許後新增真實的本機測試造訪；程式不預填訪客數。
+執行 `npm run build`、`node scripts/preview-local.js` 開啟隔離預覽。資料在被 git 忽略的 `.local/preview.db`，不讀正式設定檔，不連接 Turso。預覽帳號 `preview-admin`、密碼 `Local-preview-only-2026` 僅適用此隔離預覽，禁止移至正式環境。開啟頁面即自動記錄真實的本機測試造訪；程式不預填訪客數。
 
 Windows 的 libSQL 原生 binding 有已知失敗 COMMIT 後未釋放 statement／檔案鎖的限制，見 [上游議題](https://github.com/tursodatabase/libsql-client-ts/issues/361)。本機 client 限制單連線，測試結束以 GC 釋放原生資源。正式 Turso 使用遠端協定；本機並發測試不等於跨伺服器 Turso 壓力驗證。
 
@@ -36,7 +36,7 @@ Windows 的 libSQL 原生 binding 有已知失敗 COMMIT 後未釋放 statement�
 
 `VISITOR_ANALYTICS_ENABLED=false` 為總開關；資料庫 `visitor_settings.collection_enabled` 是第二層開關，兩者都要啟用。金鑰或資料所在地告知未完成時 fail closed。`VISITOR_STORE_RAW_IP=false` 預設不保存完整 IP。管理者另行核准後才可改 true，並配置獨立 32-byte base64 AES 金鑰、版本及最多 30 天保存期限。
 
-`VISITOR_PRIVACY_CONTACT_EMAIL=vinnyhuang.enfj@gmail.com` 為使用者指定的資料權利聯絡信箱。`VISITOR_DATA_REGION_NOTICE` 必須填入已確認的 Vercel 處理、Turso 資料庫與備份實際地區；不能將網域名稱推測當作查證結果。在尚未確認前保持蒐集關閉。
+`VISITOR_PRIVACY_CONTACT_EMAIL=vinnyhuang.enfj@gmail.com` 為使用者指定的資料權利聯絡信箱。`VISITOR_DATA_REGION_NOTICE` 記錄處理與儲存資訊。本次核對連線設定的 aws-ap-northeast-1 區域標記、Turso 官方區域對照（日本東京）及 AWS Cloud 同區 S3／持續備份架構；Vercel 函式設定為美國維吉尼亞 iad1，另有管理者本機備份。來源：[AWS 區域對照](https://turso.tech/blog/turso-cloud-now-runs-in-singapore-and-frankfurt)、[AWS Cloud 儲存與持續備份](https://turso.tech/blog/how-does-the-turso-cloud-keep-your-data-durable-and-safe)。此為設定與供應商文件核對，非對供應商內部備份的獨立稽核。
 
 環境由 `VERCEL_ENV` 決定，非 Vercel 才使用 `VISITOR_ENVIRONMENT`。正式、預覽、開發優先獨立 DB；共用時所有查詢、主鍵及彙總均隔離 environment。禁止將測試造訪寫入 production。Preview 未提供隔離 Turso 前保持無 DB、蒐集關閉。
 
@@ -48,14 +48,14 @@ Windows 的 libSQL 原生 binding 有已知失敗 COMMIT 後未釋放 statement�
 4. 建立首位管理者：使用 `passwordHash()` 產生 scrypt 雜湊，設定 `VISITOR_ADMIN_USERNAME`、`VISITOR_ADMIN_PASSWORD_HASH`。不得將明文密碼放入 Vercel。這兩項只供 migration 建立初始帳號。
 5. 管理者確認正式建表／部署、隱私目的、儲存／備份地區與聯絡管道。規格第 1、11 節明訂正式 migration 及部署須人工確認。
 6. 核准後 `node scripts/migrate.js --confirm-additive-schema`，建立 production 設定與初始帳號，蒐集仍關閉。此旗標不代表自行取得核准。
-7. 部署經驗收的 commit，等待 Vercel Ready。核對公開 count、登入、權限、CSV、Cache-Control 與既有森林操作。不得以正式訪客造假測試；管理者驗收時保持訪客統計拒絕。
-8. 地區等告知完成後，設定總開關 true，重新部署，再由管理後台啟用。正式人次只來自選擇允許的實際造訪。
+7. 部署經驗收的 commit，等待 Vercel Ready。核對公開 count、登入、權限、CSV、Cache-Control 與既有森林操作。不得以正式訪客造假測試；正式驗收開啟蒐集前先完成畫面檢查；啟用後只唯讀查核，不寫入人工測試訪客。
+8. 地區等告知完成後，設定總開關 true，重新部署，再由管理後台啟用。正式人次來自自動模式下的實際造訪，排除已辨識機器人與預載。
 
 `npm run build` 只將明確允許的前台檔案複製到 public。Vercel 從根目錄 api 建置 Node function；lib、SQL、文件、env、測試及 .local 不出現在 public。`.vercelignore` 另外排除本機機密與測試預覽程式。
 
 ## 計數與資料流程
 
-告知 → 選擇允許 → server 簽署獨立 visitor cookie → UUID v4 request_id → write transaction 內重新判斷 session → 寫 log/session/dedup／各彙總 → 回傳真實累計。
+頁面前景載入 → 讀取伺服器啟用狀態 → server 簽署獨立 visitor cookie → UUID v4 request_id → write transaction 內重新判斷 session → 寫 log/session/dedup／各彙總 → 回傳真實累計。
 
 工作階段為 30 分鐘無互動。重整、多分頁、同一請求重試不增人次；相同 IP 的不同瀏覽器識別碼分別計數。背景、公開 count 的 60 秒輪詢不更新活動。裝置資料採首次資訊固定，不做稍後補寫造成桶漂移。公開回應不含 IP、識別碼、裝置、個別地區。
 
@@ -65,7 +65,7 @@ IP 僅在 Vercel server 信任其邊界覆寫的 x-vercel-forwarded-for；開發
 
 ```mermaid
 flowchart LR
-  A[已允許的造訪] --> T[單一寫入交易]
+  A[自動記錄的造訪] --> T[單一寫入交易]
   T --> L[visitor_logs]
   T --> S[visitor_sessions]
   T --> D[visitor_request_dedup]
@@ -116,4 +116,4 @@ CSV 預設每日彙總，匯出員以上可另取遮罩明細（最多 10,000 �
 
 回滾先將總開關設 false／重部署，必要時停用資料庫開關，再回退程式 commit。保留新增表與彙總，不刪正式紀錄。若變更金鑰，記錄版本與影響；換 session secret 會使 cookie 失效，換 IP HMAC secret 會影響舊 IP 查詢。完整 IP 解密金鑰換版需另做受控資料遷移，不能假裝新金鑰可解舊資料。
 
-正式備份地區與供應商日誌保留須由管理者核實。個資權利請求由指定聯絡信箱受理，不為追查舊紀錄而蒐集新的裝置訊號。撤回後停止新統計；已產生彙總不表示能重新識別自然人。
+正式備份地區與供應商日誌保留須由管理者核實。個資權利請求由指定聯絡信箱受理，不為追查舊紀錄而蒐集新的裝置訊號。管理者可透過總開關或後台暫停統計；已產生彙總不表示能重新識別自然人。

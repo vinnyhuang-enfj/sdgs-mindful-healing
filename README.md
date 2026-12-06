@@ -12,7 +12,7 @@
 
 ## 療癒同行・訪客統計
 
-新增右下角人次卡及獨立管理入口 `/admin/visitors`，訪客允許後才記錄造訪。心情紀錄仍保留原處理方式，不與造訪統計串接。部署設定、權限、備份及回滾請見 [維護手冊](docs/visitor-analytics.md)；已測項目及待驗項目見 [驗收紀錄](docs/visitor-analytics-validation.md)。
+新增右下角人次卡及獨立管理入口 `/admin/visitors`，自動記錄有效造訪工作階段，不需訪客操作統計設定。心情紀錄仍保留原處理方式，不與造訪統計串接。部署設定、權限、備份及回滾請見 [維護手冊](docs/visitor-analytics.md)；已測項目及待驗項目見 [驗收紀錄](docs/visitor-analytics-validation.md)。
 
 ---
 
