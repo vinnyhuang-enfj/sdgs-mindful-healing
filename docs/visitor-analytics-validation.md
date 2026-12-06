@@ -2,10 +2,10 @@
 
 日期：2026-12-06。基準首頁 commit：d6c04e14fed115f1a317322d360fa2f41df1b279。
 
-## 已完成
+## 隔離測試與修改範圍
 
-- 使用提供的設定名稱唯讀連接 Turso，首次 introspection 無應用資料表。正式資料庫未 migration、未寫入測試訪客。
-- npm test：本機隔離 libSQL，單元與 API 整合測試涵蓋下表。結果以最後執行輸出為準，不代表遠端 Turso 並發已實測。
+- 使用提供的設定名稱連接 Turso，首次 introspection 無應用資料表；正式 migration 前已建立空庫唯讀備份，未寫入測試訪客。
+- npm test：11 組全部通過；本機隔離 libSQL，單元與 API 整合測試涵蓋下表。不代表遠端 Turso 並發已實測。
 - 原首頁移除新增 loader 後，與基準內容逐字一致。森林 JS、CSS、角色及健康功能程式未修改。
 - 建置公開檔案清單不含 lib、SQL、env、api、node_modules。Service worker 測試確認 API／admin 只從網路取得，不進入離線快取。
 - 實際瀏覽器：未允許時累計 0；拒絕不新增；允許後累計 1；重整仍 1；原心情面板正常開啟，新卡自動避讓。
@@ -29,7 +29,26 @@
 - 遠端隔離 Turso 的多連線／跨 function 並發、實際 Vercel commit timeout／edge Geo，尚未驗證；本機檔案庫不能等同遠端實測。
 - 實機 iOS、Android、LINE WebView、瀏海 Safe Area、弱網／背景長時間與 UA-CH 權限 timeout，未宣稱通過。已實作降級及非阻塞流程，仍需實機驗收。
 - 正式 Turso／備份所在地尚待管理者確認，資料權利信箱已指定 vinnyhuang.enfj@gmail.com。
-- 正式 migration、正式部署、啟用統計、真實排程與正式公開 API 對帳，須在人工核准後執行。
+- 個別造訪蒐集尚未啟用；真實排程執行結果待每日 Cron 首次觸發後查核。清理 API 已以授權請求驗證。
 - 首次設定未偵測到舊 V2 資料。實際舊 V2 schema 的相容性遷移未執行；程式會中止而非覆蓋。
 
-正式人次無歷史基準，預計從 0 開始；不使用規格或截圖中的 12,586。正式上線狀態需以 Vercel Ready 與現場 API／後台驗收另行補記。
+正式人次無歷史基準，從 0 開始；不使用規格或截圖中的 12,586。正式上線與現場驗收結果見下節。
+
+## 正式部署與現場驗收（2026-12-06 09:35 台灣時間）
+
+使用者回覆「請繼續」後，已建立正式 schema、初始管理帳號及加密的 server-only Vercel 設定。未移入本機測試資料，完整 IP 與個別造訪蒐集維持關閉。正式機密與登入資訊留在被忽略的本機檔案，未提交至 GitHub，也不在公開資產中。
+
+- 功能版本：`d32ee59f6229765b93b868eb4c21f6e5d72a7fec`，GitHub main 與 Vercel production 對應相同版本。
+- Vercel 正式部署：`dpl_CrfVhPFz8stcUvrKdiUgXbAzBotg`，READY；已透過正式公開 alias 驗證。
+- 正式前台：https://sdgs-mindful-healing.vercel.app/
+- 正式後台：https://sdgs-mindful-healing.vercel.app/admin/visitors
+- API 路由已改為 `api/analytics.js` 加明確 rewrite；先前 catch-all 在預覽回覆平台 404，修正後預覽 policy 回覆 JSON 200、管理頁 200。Preview 未配置 DB，因此 count 503 符合預期，不偽造人次。臨時自動化預覽存取金鑰已撤銷，Vercel 原部署保護不變。
+- 正式公開 count 200，只有 totalVisits=0、updatedAt；policy 200，正確回覆 enabled=false、rawIpEnabled=false 及指定聯絡信箱。
+- 未登入管理報表 401，未授權清理 401；蒐集關閉時 session 請求 503，未建立訪客識別碼或造訪紀錄。
+- 正式管理員登入 200；總覽、日週月趨勢、地區、裝置、軟體、來源、明細、篩選、設定、稽核、管理帳號等 13 個讀取端點均 200，真實計數／明細為 0。
+- 正式 CSV 200、UTF-8 BOM 與時區正確；登出後 me 回覆 401。管理 API 與公開統計 API 均 private, no-store。
+- 授權清理 200，刪除 logs=0；不是以正式訪客測試計數。排程預定每日台灣時間 03:25。
+- `.env.analytics.production` 與 `/lib/analytics/config.js` 公開請求均 404。
+- 瀏覽器正式前台顯示真實 0 人次，森林正常；統計告知顯示指定 Email、所在地未確認狀態，允許按鈕 disabled。正式後台登入頁可開啟。
+
+正式計數與管理資料存取已由部署實際連接 Turso 驗證。遠端高並發與真機未測項目仍依上表保留，不宣稱全面驗收完成。啟用個別造訪蒐集前，仍須補齊 Turso 資料庫與備份所在地告知。
