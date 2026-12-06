@@ -1,0 +1,10 @@
+.git
+.env*
+.local
+artifacts
+node_modules
+public
+tests
+docs
+scripts/preview-local.js
+scripts/dev-server.js

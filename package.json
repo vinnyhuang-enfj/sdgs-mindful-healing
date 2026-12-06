@@ -1,0 +1,17 @@
+{
+  "name": "sdgs-mindful-healing",
+  "version": "1.8.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "test": "npm run build && node --expose-gc --test tests/*.test.js",
+    "dev": "node scripts/dev-server.js",
+    "build": "node scripts/build-public.js",
+    "migrate": "node scripts/migrate.js"
+  },
+  "dependencies": {
+    "@libsql/client": "0.18.0",
+    "ua-parser-js": "1.0.42"
+  }
+}

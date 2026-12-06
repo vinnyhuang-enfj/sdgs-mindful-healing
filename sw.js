@@ -6,7 +6,7 @@
  * - 外部 CDN / Google Fonts：Stale-While-Revalidate
  * 每次發佈新版請修改 CACHE_VERSION，舊快取會在 activate 時自動清除。
  * ========================================================================= */
-const CACHE_VERSION = 'v1.7.9-interaction-hint';
+const CACHE_VERSION = 'v1.8.0-visitor-analytics-3';
 const APP_CACHE = `mood-app-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `mood-runtime-${CACHE_VERSION}`;
 
@@ -16,6 +16,7 @@ const APP_SHELL = [
   './index.html',
   './forest-scene.js',
   './forest-theme.css',
+  './visitor-counter.js',
   './manifest.webmanifest',
   './icons/favicon.svg',
   './icons/bluebird.svg',
@@ -86,6 +87,11 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+  // 訪客統計 API 與管理頁不進入離線快取，也不能覆蓋森林首頁。
+  if (url.origin === self.location.origin && (/^\/api\//.test(url.pathname) || /^\/admin(?:\/|$)/.test(url.pathname))) {
+    event.respondWith(fetch(request));
+    return;
+  }
 
   // 1) 頁面導覽：Network First → 離線回退 index.html
   if (request.mode === 'navigate') {

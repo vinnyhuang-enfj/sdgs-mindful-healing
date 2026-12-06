@@ -2538,5 +2538,13 @@
       }
     };
   </script>
+  <script>
+    window.addEventListener('load', function () {
+      const visitorCounterScript = document.createElement('script');
+      visitorCounterScript.src = 'visitor-counter.js';
+      visitorCounterScript.async = true;
+      document.body.appendChild(visitorCounterScript);
+    }, { once: true });
+  </script>
 </body>
 </html>

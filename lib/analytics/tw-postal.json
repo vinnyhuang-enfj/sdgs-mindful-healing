@@ -1,0 +1,2599 @@
+{
+  "source": "https://www.post.gov.tw/post/download/County_h_10906.xml",
+  "dataset": "https://data.gov.tw/dataset/5949",
+  "license": "Government Open Data License Taiwan 1.0",
+  "retrieved": "2026-12-06",
+  "sha256": "24acfe52023f0ddc2149a2f8368910cd0968584913f3ac17678abb3048cba1b9",
+  "rows": [
+    {
+      "postal": "100",
+      "county": "臺北市",
+      "district": "中正區",
+      "english_district": "Zhongzheng Dist.",
+      "english_county": "Taipei City"
+    },
+    {
+      "postal": "103",
+      "county": "臺北市",
+      "district": "大同區",
+      "english_district": "Datong Dist.",
+      "english_county": "Taipei City"
+    },
+    {
+      "postal": "104",
+      "county": "臺北市",
+      "district": "中山區",
+      "english_district": "Zhongshan Dist.",
+      "english_county": "Taipei City"
+    },
+    {
+      "postal": "105",
+      "county": "臺北市",
+      "district": "松山區",
+      "english_district": "Songshan Dist.",
+      "english_county": "Taipei City"
+    },
+    {
+      "postal": "106",
+      "county": "臺北市",
+      "district": "大安區",
+      "english_district": "Da’an Dist.",
+      "english_county": "Taipei City"
+    },
+    {
+      "postal": "108",
+      "county": "臺北市",
+      "district": "萬華區",
+      "english_district": "Wanhua Dist.",
+      "english_county": "Taipei City"
+    },
+    {
+      "postal": "110",
+      "county": "臺北市",
+      "district": "信義區",
+      "english_district": "Xinyi Dist.",
+      "english_county": "Taipei City"
+    },
+    {
+      "postal": "111",
+      "county": "臺北市",
+      "district": "士林區",
+      "english_district": "Shilin Dist.",
+      "english_county": "Taipei City"
+    },
+    {
+      "postal": "112",
+      "county": "臺北市",
+      "district": "北投區",
+      "english_district": "Beitou Dist.",
+      "english_county": "Taipei City"
+    },
+    {
+      "postal": "114",
+      "county": "臺北市",
+      "district": "內湖區",
+      "english_district": "Neihu Dist.",
+      "english_county": "Taipei City"
+    },
+    {
+      "postal": "115",
+      "county": "臺北市",
+      "district": "南港區",
+      "english_district": "Nangang Dist.",
+      "english_county": "Taipei City"
+    },
+    {
+      "postal": "116",
+      "county": "臺北市",
+      "district": "文山區",
+      "english_district": "Wenshan Dist.",
+      "english_county": "Taipei City"
+    },
+    {
+      "postal": "200",
+      "county": "基隆市",
+      "district": "仁愛區",
+      "english_district": "Ren’ai Dist.",
+      "english_county": "Keelung City"
+    },
+    {
+      "postal": "201",
+      "county": "基隆市",
+      "district": "信義區",
+      "english_district": "Xinyi Dist.",
+      "english_county": "Keelung City"
+    },
+    {
+      "postal": "202",
+      "county": "基隆市",
+      "district": "中正區",
+      "english_district": "Zhongzheng Dist.",
+      "english_county": "Keelung City"
+    },
+    {
+      "postal": "203",
+      "county": "基隆市",
+      "district": "中山區",
+      "english_district": "Zhongshan Dist.",
+      "english_county": "Keelung City"
+    },
+    {
+      "postal": "204",
+      "county": "基隆市",
+      "district": "安樂區",
+      "english_district": "Anle Dist.",
+      "english_county": "Keelung City"
+    },
+    {
+      "postal": "205",
+      "county": "基隆市",
+      "district": "暖暖區",
+      "english_district": "Nuannuan Dist.",
+      "english_county": "Keelung City"
+    },
+    {
+      "postal": "206",
+      "county": "基隆市",
+      "district": "七堵區",
+      "english_district": "Qidu Dist.",
+      "english_county": "Keelung City"
+    },
+    {
+      "postal": "207",
+      "county": "新北市",
+      "district": "萬里區",
+      "english_district": "Wanli Dist.",
+      "english_county": "New Taipei City"
+    },
+    {
+      "postal": "208",
+      "county": "新北市",
+      "district": "金山區",
+      "english_district": "Jinshan Dist.",
+      "english_county": "New Taipei City"
+    },
+    {
+      "postal": "209",
+      "county": "連江縣",
+      "district": "南竿鄉",
+      "english_district": "Nangan Township",
+      "english_county": "Lienchiang County"
+    },
+    {
+      "postal": "210",
+      "county": "連江縣",
+      "district": "北竿鄉",
+      "english_district": "Beigan Township",
+      "english_county": "Lienchiang County"
+    },
+    {
+      "postal": "211",
+      "county": "連江縣",
+      "district": "莒光鄉",
+      "english_district": "Juguang Township",
+      "english_county": "Lienchiang County"
+    },
+    {
+      "postal": "212",
+      "county": "連江縣",
+      "district": "東引鄉",
+      "english_district": "Dongyin Township",
+      "english_county": "Lienchiang County"
+    },
+    {
+      "postal": "220",
+      "county": "新北市",
+      "district": "板橋區",
+      "english_district": "Banqiao Dist.",
+      "english_county": "New Taipei City"
+    },
+    {
+      "postal": "221",
+      "county": "新北市",
+      "district": "汐止區",
+      "english_district": "Xizhi Dist.",
+      "english_county": "New Taipei City"
+    },
+    {
+      "postal": "222",
+      "county": "新北市",
+      "district": "深坑區",
+      "english_district": "Shenkeng Dist.",
+      "english_county": "New Taipei City"
+    },
+    {
+      "postal": "223",
+      "county": "新北市",
+      "district": "石碇區",
+      "english_district": "Shiding Dist.",
+      "english_county": "New Taipei City"
+    },
+    {
+      "postal": "224",
+      "county": "新北市",
+      "district": "瑞芳區",
+      "english_district": "Ruifang Dist.",
+      "english_county": "New Taipei City"
+    },
+    {
+      "postal": "226",
+      "county": "新北市",
+      "district": "平溪區",
+      "english_district": "Pingxi Dist.",
+      "english_county": "New Taipei City"
+    },
+    {
+      "postal": "227",
+      "county": "新北市",
+      "district": "雙溪區",
+      "english_district": "Shuangxi Dist.",
+      "english_county": "New Taipei City"
+    },
+    {
+      "postal": "228",
+      "county": "新北市",
+      "district": "貢寮區",
+      "english_district": "Gongliao Dist.",
+      "english_county": "New Taipei City"
+    },
+    {
+      "postal": "231",
+      "county": "新北市",
+      "district": "新店區",
+      "english_district": "Xindian Dist.",
+      "english_county": "New Taipei City"
+    },
+    {
+      "postal": "232",
+      "county": "新北市",
+      "district": "坪林區",
+      "english_district": "Pinglin Dist.",
+      "english_county": "New Taipei City"
+    },
+    {
+      "postal": "233",
+      "county": "新北市",
+      "district": "烏來區",
+      "english_district": "Wulai Dist.",
+      "english_county": "New Taipei City"
+    },
+    {
+      "postal": "234",
+      "county": "新北市",
+      "district": "永和區",
+      "english_district": "Yonghe Dist.",
+      "english_county": "New Taipei City"
+    },
+    {
+      "postal": "235",
+      "county": "新北市",
+      "district": "中和區",
+      "english_district": "Zhonghe Dist.",
+      "english_county": "New Taipei City"
+    },
+    {
+      "postal": "236",
+      "county": "新北市",
+      "district": "土城區",
+      "english_district": "Tucheng Dist.",
+      "english_county": "New Taipei City"
+    },
+    {
+      "postal": "237",
+      "county": "新北市",
+      "district": "三峽區",
+      "english_district": "Sanxia Dist.",
+      "english_county": "New Taipei City"
+    },
+    {
+      "postal": "238",
+      "county": "新北市",
+      "district": "樹林區",
+      "english_district": "Shulin Dist.",
+      "english_county": "New Taipei City"
+    },
+    {
+      "postal": "239",
+      "county": "新北市",
+      "district": "鶯歌區",
+      "english_district": "Yingge Dist.",
+      "english_county": "New Taipei City"
+    },
+    {
+      "postal": "241",
+      "county": "新北市",
+      "district": "三重區",
+      "english_district": "Sanchong Dist.",
+      "english_county": "New Taipei City"
+    },
+    {
+      "postal": "242",
+      "county": "新北市",
+      "district": "新莊區",
+      "english_district": "Xinzhuang Dist.",
+      "english_county": "New Taipei City"
+    },
+    {
+      "postal": "243",
+      "county": "新北市",
+      "district": "泰山區",
+      "english_district": "Taishan Dist.",
+      "english_county": "New Taipei City"
+    },
+    {
+      "postal": "244",
+      "county": "新北市",
+      "district": "林口區",
+      "english_district": "Linkou Dist.",
+      "english_county": "New Taipei City"
+    },
+    {
+      "postal": "247",
+      "county": "新北市",
+      "district": "蘆洲區",
+      "english_district": "Luzhou Dist.",
+      "english_county": "New Taipei City"
+    },
+    {
+      "postal": "248",
+      "county": "新北市",
+      "district": "五股區",
+      "english_district": "Wugu Dist.",
+      "english_county": "New Taipei City"
+    },
+    {
+      "postal": "249",
+      "county": "新北市",
+      "district": "八里區",
+      "english_district": "Bali Dist.",
+      "english_county": "New Taipei City"
+    },
+    {
+      "postal": "251",
+      "county": "新北市",
+      "district": "淡水區",
+      "english_district": "Tamsui Dist.",
+      "english_county": "New Taipei City"
+    },
+    {
+      "postal": "252",
+      "county": "新北市",
+      "district": "三芝區",
+      "english_district": "Sanzhi Dist.",
+      "english_county": "New Taipei City"
+    },
+    {
+      "postal": "253",
+      "county": "新北市",
+      "district": "石門區",
+      "english_district": "Shimen Dist.",
+      "english_county": "New Taipei City"
+    },
+    {
+      "postal": "260",
+      "county": "宜蘭縣",
+      "district": "宜蘭市",
+      "english_district": "Yilan City",
+      "english_county": "Yilan County"
+    },
+    {
+      "postal": "261",
+      "county": "宜蘭縣",
+      "district": "頭城鎮",
+      "english_district": "Toucheng Township",
+      "english_county": "Yilan County"
+    },
+    {
+      "postal": "262",
+      "county": "宜蘭縣",
+      "district": "礁溪鄉",
+      "english_district": "Jiaoxi Township",
+      "english_county": "Yilan County"
+    },
+    {
+      "postal": "263",
+      "county": "宜蘭縣",
+      "district": "壯圍鄉",
+      "english_district": "Zhuangwei Township",
+      "english_county": "Yilan County"
+    },
+    {
+      "postal": "264",
+      "county": "宜蘭縣",
+      "district": "員山鄉",
+      "english_district": "Yuanshan Township",
+      "english_county": "Yilan County"
+    },
+    {
+      "postal": "265",
+      "county": "宜蘭縣",
+      "district": "羅東鎮",
+      "english_district": "Luodong Township",
+      "english_county": "Yilan County"
+    },
+    {
+      "postal": "266",
+      "county": "宜蘭縣",
+      "district": "三星鄉",
+      "english_district": "Sanxing Township",
+      "english_county": "Yilan County"
+    },
+    {
+      "postal": "267",
+      "county": "宜蘭縣",
+      "district": "大同鄉",
+      "english_district": "Datong Township",
+      "english_county": "Yilan County"
+    },
+    {
+      "postal": "268",
+      "county": "宜蘭縣",
+      "district": "五結鄉",
+      "english_district": "Wujie Township",
+      "english_county": "Yilan County"
+    },
+    {
+      "postal": "269",
+      "county": "宜蘭縣",
+      "district": "冬山鄉",
+      "english_district": "Dongshan Township",
+      "english_county": "Yilan County"
+    },
+    {
+      "postal": "270",
+      "county": "宜蘭縣",
+      "district": "蘇澳鎮",
+      "english_district": "Su’ao Township",
+      "english_county": "Yilan County"
+    },
+    {
+      "postal": "272",
+      "county": "宜蘭縣",
+      "district": "南澳鄉",
+      "english_district": "Nan’ao Township",
+      "english_county": "Yilan County"
+    },
+    {
+      "postal": "300",
+      "county": "新竹市",
+      "district": "東區",
+      "english_district": "East Dist.",
+      "english_county": "Hsinchu City"
+    },
+    {
+      "postal": "300",
+      "county": "新竹市",
+      "district": "北區",
+      "english_district": "North Dist.",
+      "english_county": "Hsinchu City"
+    },
+    {
+      "postal": "300",
+      "county": "新竹市",
+      "district": "香山區",
+      "english_district": "Xiangshan Dist.",
+      "english_county": "Hsinchu City"
+    },
+    {
+      "postal": "302",
+      "county": "新竹縣",
+      "district": "竹北市",
+      "english_district": "Zhubei City",
+      "english_county": "Hsinchu County"
+    },
+    {
+      "postal": "303",
+      "county": "新竹縣",
+      "district": "湖口鄉",
+      "english_district": "Hukou Township",
+      "english_county": "Hsinchu County"
+    },
+    {
+      "postal": "304",
+      "county": "新竹縣",
+      "district": "新豐鄉",
+      "english_district": "Xinfeng Township",
+      "english_county": "Hsinchu County"
+    },
+    {
+      "postal": "305",
+      "county": "新竹縣",
+      "district": "新埔鎮",
+      "english_district": "Xinpu Township",
+      "english_county": "Hsinchu County"
+    },
+    {
+      "postal": "306",
+      "county": "新竹縣",
+      "district": "關西鎮",
+      "english_district": "Guanxi Township",
+      "english_county": "Hsinchu County"
+    },
+    {
+      "postal": "307",
+      "county": "新竹縣",
+      "district": "芎林鄉",
+      "english_district": "Qionglin Township",
+      "english_county": "Hsinchu County"
+    },
+    {
+      "postal": "308",
+      "county": "新竹縣",
+      "district": "寶山鄉",
+      "english_district": "Baoshan Township",
+      "english_county": "Hsinchu County"
+    },
+    {
+      "postal": "310",
+      "county": "新竹縣",
+      "district": "竹東鎮",
+      "english_district": "Zhudong Township",
+      "english_county": "Hsinchu County"
+    },
+    {
+      "postal": "311",
+      "county": "新竹縣",
+      "district": "五峰鄉",
+      "english_district": "Wufeng Township",
+      "english_county": "Hsinchu County"
+    },
+    {
+      "postal": "312",
+      "county": "新竹縣",
+      "district": "橫山鄉",
+      "english_district": "Hengshan Township",
+      "english_county": "Hsinchu County"
+    },
+    {
+      "postal": "313",
+      "county": "新竹縣",
+      "district": "尖石鄉",
+      "english_district": "Jianshi Township",
+      "english_county": "Hsinchu County"
+    },
+    {
+      "postal": "314",
+      "county": "新竹縣",
+      "district": "北埔鄉",
+      "english_district": "Beipu Township",
+      "english_county": "Hsinchu County"
+    },
+    {
+      "postal": "315",
+      "county": "新竹縣",
+      "district": "峨眉鄉",
+      "english_district": "Emei Township",
+      "english_county": "Hsinchu County"
+    },
+    {
+      "postal": "320",
+      "county": "桃園市",
+      "district": "中壢區",
+      "english_district": "Zhongli Dist.",
+      "english_county": "Taoyuan City"
+    },
+    {
+      "postal": "324",
+      "county": "桃園市",
+      "district": "平鎮區",
+      "english_district": "Pingzhen Dist.",
+      "english_county": "Taoyuan City"
+    },
+    {
+      "postal": "325",
+      "county": "桃園市",
+      "district": "龍潭區",
+      "english_district": "Longtan Dist.",
+      "english_county": "Taoyuan City"
+    },
+    {
+      "postal": "326",
+      "county": "桃園市",
+      "district": "楊梅區",
+      "english_district": "Yangmei Dist.",
+      "english_county": "Taoyuan City"
+    },
+    {
+      "postal": "327",
+      "county": "桃園市",
+      "district": "新屋區",
+      "english_district": "Xinwu Dist.",
+      "english_county": "Taoyuan City"
+    },
+    {
+      "postal": "328",
+      "county": "桃園市",
+      "district": "觀音區",
+      "english_district": "Guanyin Dist.",
+      "english_county": "Taoyuan City"
+    },
+    {
+      "postal": "330",
+      "county": "桃園市",
+      "district": "桃園區",
+      "english_district": "Taoyuan Dist.",
+      "english_county": "Taoyuan City"
+    },
+    {
+      "postal": "333",
+      "county": "桃園市",
+      "district": "龜山區",
+      "english_district": "Guishan Dist.",
+      "english_county": "Taoyuan City"
+    },
+    {
+      "postal": "334",
+      "county": "桃園市",
+      "district": "八德區",
+      "english_district": "Bade Dist.",
+      "english_county": "Taoyuan City"
+    },
+    {
+      "postal": "335",
+      "county": "桃園市",
+      "district": "大溪區",
+      "english_district": "Daxi Dist.",
+      "english_county": "Taoyuan City"
+    },
+    {
+      "postal": "336",
+      "county": "桃園市",
+      "district": "復興區",
+      "english_district": "Fuxing Dist.",
+      "english_county": "Taoyuan City"
+    },
+    {
+      "postal": "337",
+      "county": "桃園市",
+      "district": "大園區",
+      "english_district": "Dayuan Dist.",
+      "english_county": "Taoyuan City"
+    },
+    {
+      "postal": "338",
+      "county": "桃園市",
+      "district": "蘆竹區",
+      "english_district": "Luzhu Dist.",
+      "english_county": "Taoyuan City"
+    },
+    {
+      "postal": "350",
+      "county": "苗栗縣",
+      "district": "竹南鎮",
+      "english_district": "Zhunan Township",
+      "english_county": "Miaoli County"
+    },
+    {
+      "postal": "351",
+      "county": "苗栗縣",
+      "district": "頭份市",
+      "english_district": "Toufen City",
+      "english_county": "Miaoli County"
+    },
+    {
+      "postal": "352",
+      "county": "苗栗縣",
+      "district": "三灣鄉",
+      "english_district": "Sanwan Township",
+      "english_county": "Miaoli County"
+    },
+    {
+      "postal": "353",
+      "county": "苗栗縣",
+      "district": "南庄鄉",
+      "english_district": "Nanzhuang Township",
+      "english_county": "Miaoli County"
+    },
+    {
+      "postal": "354",
+      "county": "苗栗縣",
+      "district": "獅潭鄉",
+      "english_district": "Shitan Township",
+      "english_county": "Miaoli County"
+    },
+    {
+      "postal": "356",
+      "county": "苗栗縣",
+      "district": "後龍鎮",
+      "english_district": "Houlong Township",
+      "english_county": "Miaoli County"
+    },
+    {
+      "postal": "357",
+      "county": "苗栗縣",
+      "district": "通霄鎮",
+      "english_district": "Tongxiao Township",
+      "english_county": "Miaoli County"
+    },
+    {
+      "postal": "358",
+      "county": "苗栗縣",
+      "district": "苑裡鎮",
+      "english_district": "Yuanli Township",
+      "english_county": "Miaoli County"
+    },
+    {
+      "postal": "360",
+      "county": "苗栗縣",
+      "district": "苗栗市",
+      "english_district": "Miaoli City",
+      "english_county": "Miaoli County"
+    },
+    {
+      "postal": "361",
+      "county": "苗栗縣",
+      "district": "造橋鄉",
+      "english_district": "Zaoqiao Township",
+      "english_county": "Miaoli County"
+    },
+    {
+      "postal": "362",
+      "county": "苗栗縣",
+      "district": "頭屋鄉",
+      "english_district": "Touwu Township",
+      "english_county": "Miaoli County"
+    },
+    {
+      "postal": "363",
+      "county": "苗栗縣",
+      "district": "公館鄉",
+      "english_district": "Gongguan Township",
+      "english_county": "Miaoli County"
+    },
+    {
+      "postal": "364",
+      "county": "苗栗縣",
+      "district": "大湖鄉",
+      "english_district": "Dahu Township",
+      "english_county": "Miaoli County"
+    },
+    {
+      "postal": "365",
+      "county": "苗栗縣",
+      "district": "泰安鄉",
+      "english_district": "Tai’an Township",
+      "english_county": "Miaoli County"
+    },
+    {
+      "postal": "366",
+      "county": "苗栗縣",
+      "district": "銅鑼鄉",
+      "english_district": "Tongluo Township",
+      "english_county": "Miaoli County"
+    },
+    {
+      "postal": "367",
+      "county": "苗栗縣",
+      "district": "三義鄉",
+      "english_district": "Sanyi Township",
+      "english_county": "Miaoli County"
+    },
+    {
+      "postal": "368",
+      "county": "苗栗縣",
+      "district": "西湖鄉",
+      "english_district": "Xihu Township",
+      "english_county": "Miaoli County"
+    },
+    {
+      "postal": "369",
+      "county": "苗栗縣",
+      "district": "卓蘭鎮",
+      "english_district": "Zhuolan Township",
+      "english_county": "Miaoli County"
+    },
+    {
+      "postal": "400",
+      "county": "臺中市",
+      "district": "中區",
+      "english_district": "Central Dist.",
+      "english_county": "Taichung City"
+    },
+    {
+      "postal": "401",
+      "county": "臺中市",
+      "district": "東區",
+      "english_district": "East Dist.",
+      "english_county": "Taichung City"
+    },
+    {
+      "postal": "402",
+      "county": "臺中市",
+      "district": "南區",
+      "english_district": "South Dist.",
+      "english_county": "Taichung City"
+    },
+    {
+      "postal": "403",
+      "county": "臺中市",
+      "district": "西區",
+      "english_district": "West Dist.",
+      "english_county": "Taichung City"
+    },
+    {
+      "postal": "404",
+      "county": "臺中市",
+      "district": "北區",
+      "english_district": "North Dist.",
+      "english_county": "Taichung City"
+    },
+    {
+      "postal": "406",
+      "county": "臺中市",
+      "district": "北屯區",
+      "english_district": "Beitun Dist.",
+      "english_county": "Taichung City"
+    },
+    {
+      "postal": "407",
+      "county": "臺中市",
+      "district": "西屯區",
+      "english_district": "Xitun Dist.",
+      "english_county": "Taichung City"
+    },
+    {
+      "postal": "408",
+      "county": "臺中市",
+      "district": "南屯區",
+      "english_district": "Nantun Dist.",
+      "english_county": "Taichung City"
+    },
+    {
+      "postal": "411",
+      "county": "臺中市",
+      "district": "太平區",
+      "english_district": "Taiping Dist.",
+      "english_county": "Taichung City"
+    },
+    {
+      "postal": "412",
+      "county": "臺中市",
+      "district": "大里區",
+      "english_district": "Dali Dist.",
+      "english_county": "Taichung City"
+    },
+    {
+      "postal": "413",
+      "county": "臺中市",
+      "district": "霧峰區",
+      "english_district": "Wufeng Dist.",
+      "english_county": "Taichung City"
+    },
+    {
+      "postal": "414",
+      "county": "臺中市",
+      "district": "烏日區",
+      "english_district": "Wuri Dist.",
+      "english_county": "Taichung City"
+    },
+    {
+      "postal": "420",
+      "county": "臺中市",
+      "district": "豐原區",
+      "english_district": "Fengyuan Dist.",
+      "english_county": "Taichung City"
+    },
+    {
+      "postal": "421",
+      "county": "臺中市",
+      "district": "后里區",
+      "english_district": "Houli Dist.",
+      "english_county": "Taichung City"
+    },
+    {
+      "postal": "422",
+      "county": "臺中市",
+      "district": "石岡區",
+      "english_district": "Shigang Dist.",
+      "english_county": "Taichung City"
+    },
+    {
+      "postal": "423",
+      "county": "臺中市",
+      "district": "東勢區",
+      "english_district": "Dongshi Dist.",
+      "english_county": "Taichung City"
+    },
+    {
+      "postal": "424",
+      "county": "臺中市",
+      "district": "和平區",
+      "english_district": "Heping Dist.",
+      "english_county": "Taichung City"
+    },
+    {
+      "postal": "426",
+      "county": "臺中市",
+      "district": "新社區",
+      "english_district": "Xinshe Dist.",
+      "english_county": "Taichung City"
+    },
+    {
+      "postal": "427",
+      "county": "臺中市",
+      "district": "潭子區",
+      "english_district": "Tanzi Dist.",
+      "english_county": "Taichung City"
+    },
+    {
+      "postal": "428",
+      "county": "臺中市",
+      "district": "大雅區",
+      "english_district": "Daya Dist.",
+      "english_county": "Taichung City"
+    },
+    {
+      "postal": "429",
+      "county": "臺中市",
+      "district": "神岡區",
+      "english_district": "Shengang Dist.",
+      "english_county": "Taichung City"
+    },
+    {
+      "postal": "432",
+      "county": "臺中市",
+      "district": "大肚區",
+      "english_district": "Dadu Dist.",
+      "english_county": "Taichung City"
+    },
+    {
+      "postal": "433",
+      "county": "臺中市",
+      "district": "沙鹿區",
+      "english_district": "Shalu Dist.",
+      "english_county": "Taichung City"
+    },
+    {
+      "postal": "434",
+      "county": "臺中市",
+      "district": "龍井區",
+      "english_district": "Longjing Dist.",
+      "english_county": "Taichung City"
+    },
+    {
+      "postal": "435",
+      "county": "臺中市",
+      "district": "梧棲區",
+      "english_district": "Wuqi Dist.",
+      "english_county": "Taichung City"
+    },
+    {
+      "postal": "436",
+      "county": "臺中市",
+      "district": "清水區",
+      "english_district": "Qingshui Dist.",
+      "english_county": "Taichung City"
+    },
+    {
+      "postal": "437",
+      "county": "臺中市",
+      "district": "大甲區",
+      "english_district": "Dajia Dist.",
+      "english_county": "Taichung City"
+    },
+    {
+      "postal": "438",
+      "county": "臺中市",
+      "district": "外埔區",
+      "english_district": "Waipu Dist.",
+      "english_county": "Taichung City"
+    },
+    {
+      "postal": "439",
+      "county": "臺中市",
+      "district": "大安區",
+      "english_district": "Da’an Dist.",
+      "english_county": "Taichung City"
+    },
+    {
+      "postal": "500",
+      "county": "彰化縣",
+      "district": "彰化市",
+      "english_district": "Changhua City",
+      "english_county": "Changhua County"
+    },
+    {
+      "postal": "502",
+      "county": "彰化縣",
+      "district": "芬園鄉",
+      "english_district": "Fenyuan Township",
+      "english_county": "Changhua County"
+    },
+    {
+      "postal": "503",
+      "county": "彰化縣",
+      "district": "花壇鄉",
+      "english_district": "Huatan Township",
+      "english_county": "Changhua County"
+    },
+    {
+      "postal": "504",
+      "county": "彰化縣",
+      "district": "秀水鄉",
+      "english_district": "Xiushui Township",
+      "english_county": "Changhua County"
+    },
+    {
+      "postal": "505",
+      "county": "彰化縣",
+      "district": "鹿港鎮",
+      "english_district": "Lukang Township",
+      "english_county": "Changhua County"
+    },
+    {
+      "postal": "506",
+      "county": "彰化縣",
+      "district": "福興鄉",
+      "english_district": "Fuxing Township",
+      "english_county": "Changhua County"
+    },
+    {
+      "postal": "507",
+      "county": "彰化縣",
+      "district": "線西鄉",
+      "english_district": "Xianxi Township",
+      "english_county": "Changhua County"
+    },
+    {
+      "postal": "508",
+      "county": "彰化縣",
+      "district": "和美鎮",
+      "english_district": "Hemei Township",
+      "english_county": "Changhua County"
+    },
+    {
+      "postal": "509",
+      "county": "彰化縣",
+      "district": "伸港鄉",
+      "english_district": "Shengang Township",
+      "english_county": "Changhua County"
+    },
+    {
+      "postal": "510",
+      "county": "彰化縣",
+      "district": "員林市",
+      "english_district": "Yuanlin City",
+      "english_county": "Changhua County"
+    },
+    {
+      "postal": "511",
+      "county": "彰化縣",
+      "district": "社頭鄉",
+      "english_district": "Shetou Township",
+      "english_county": "Changhua County"
+    },
+    {
+      "postal": "512",
+      "county": "彰化縣",
+      "district": "永靖鄉",
+      "english_district": "Yongjing Township",
+      "english_county": "Changhua County"
+    },
+    {
+      "postal": "513",
+      "county": "彰化縣",
+      "district": "埔心鄉",
+      "english_district": "Puxin Township",
+      "english_county": "Changhua County"
+    },
+    {
+      "postal": "514",
+      "county": "彰化縣",
+      "district": "溪湖鎮",
+      "english_district": "Xihu Township",
+      "english_county": "Changhua County"
+    },
+    {
+      "postal": "515",
+      "county": "彰化縣",
+      "district": "大村鄉",
+      "english_district": "Dacun Township",
+      "english_county": "Changhua County"
+    },
+    {
+      "postal": "516",
+      "county": "彰化縣",
+      "district": "埔鹽鄉",
+      "english_district": "Puyan Township",
+      "english_county": "Changhua County"
+    },
+    {
+      "postal": "520",
+      "county": "彰化縣",
+      "district": "田中鎮",
+      "english_district": "Tianzhong Township",
+      "english_county": "Changhua County"
+    },
+    {
+      "postal": "521",
+      "county": "彰化縣",
+      "district": "北斗鎮",
+      "english_district": "Beidou Township",
+      "english_county": "Changhua County"
+    },
+    {
+      "postal": "522",
+      "county": "彰化縣",
+      "district": "田尾鄉",
+      "english_district": "Tianwei Township",
+      "english_county": "Changhua County"
+    },
+    {
+      "postal": "523",
+      "county": "彰化縣",
+      "district": "埤頭鄉",
+      "english_district": "Pitou Township",
+      "english_county": "Changhua County"
+    },
+    {
+      "postal": "524",
+      "county": "彰化縣",
+      "district": "溪州鄉",
+      "english_district": "Xizhou Township",
+      "english_county": "Changhua County"
+    },
+    {
+      "postal": "525",
+      "county": "彰化縣",
+      "district": "竹塘鄉",
+      "english_district": "Zhutang Township",
+      "english_county": "Changhua County"
+    },
+    {
+      "postal": "526",
+      "county": "彰化縣",
+      "district": "二林鎮",
+      "english_district": "Erlin Township",
+      "english_county": "Changhua County"
+    },
+    {
+      "postal": "527",
+      "county": "彰化縣",
+      "district": "大城鄉",
+      "english_district": "Dacheng Township",
+      "english_county": "Changhua County"
+    },
+    {
+      "postal": "528",
+      "county": "彰化縣",
+      "district": "芳苑鄉",
+      "english_district": "Fangyuan Township",
+      "english_county": "Changhua County"
+    },
+    {
+      "postal": "530",
+      "county": "彰化縣",
+      "district": "二水鄉",
+      "english_district": "Ershui Township",
+      "english_county": "Changhua County"
+    },
+    {
+      "postal": "540",
+      "county": "南投縣",
+      "district": "南投市",
+      "english_district": "Nantou City",
+      "english_county": "Nantou County"
+    },
+    {
+      "postal": "541",
+      "county": "南投縣",
+      "district": "中寮鄉",
+      "english_district": "Zhongliao Township",
+      "english_county": "Nantou County"
+    },
+    {
+      "postal": "542",
+      "county": "南投縣",
+      "district": "草屯鎮",
+      "english_district": "Caotun Township",
+      "english_county": "Nantou County"
+    },
+    {
+      "postal": "544",
+      "county": "南投縣",
+      "district": "國姓鄉",
+      "english_district": "Guoxing Township",
+      "english_county": "Nantou County"
+    },
+    {
+      "postal": "545",
+      "county": "南投縣",
+      "district": "埔里鎮",
+      "english_district": "Puli Township",
+      "english_county": "Nantou County"
+    },
+    {
+      "postal": "546",
+      "county": "南投縣",
+      "district": "仁愛鄉",
+      "english_district": "Ren’ai Township",
+      "english_county": "Nantou County"
+    },
+    {
+      "postal": "551",
+      "county": "南投縣",
+      "district": "名間鄉",
+      "english_district": "Mingjian Township",
+      "english_county": "Nantou County"
+    },
+    {
+      "postal": "552",
+      "county": "南投縣",
+      "district": "集集鎮",
+      "english_district": "Jiji Township",
+      "english_county": "Nantou County"
+    },
+    {
+      "postal": "553",
+      "county": "南投縣",
+      "district": "水里鄉",
+      "english_district": "Shuili Township",
+      "english_county": "Nantou County"
+    },
+    {
+      "postal": "555",
+      "county": "南投縣",
+      "district": "魚池鄉",
+      "english_district": "Yuchi Township",
+      "english_county": "Nantou County"
+    },
+    {
+      "postal": "556",
+      "county": "南投縣",
+      "district": "信義鄉",
+      "english_district": "Xinyi Township",
+      "english_county": "Nantou County"
+    },
+    {
+      "postal": "557",
+      "county": "南投縣",
+      "district": "竹山鎮",
+      "english_district": "Zhushan Township",
+      "english_county": "Nantou County"
+    },
+    {
+      "postal": "558",
+      "county": "南投縣",
+      "district": "鹿谷鄉",
+      "english_district": "Lugu Township",
+      "english_county": "Nantou County"
+    },
+    {
+      "postal": "600",
+      "county": "嘉義市",
+      "district": "東區",
+      "english_district": "East Dist.",
+      "english_county": "Chiayi City"
+    },
+    {
+      "postal": "600",
+      "county": "嘉義市",
+      "district": "西區",
+      "english_district": "West Dist.",
+      "english_county": "Chiayi City"
+    },
+    {
+      "postal": "602",
+      "county": "嘉義縣",
+      "district": "番路鄉",
+      "english_district": "Fanlu Township",
+      "english_county": "Chiayi County"
+    },
+    {
+      "postal": "603",
+      "county": "嘉義縣",
+      "district": "梅山鄉",
+      "english_district": "Meishan Township",
+      "english_county": "Chiayi County"
+    },
+    {
+      "postal": "604",
+      "county": "嘉義縣",
+      "district": "竹崎鄉",
+      "english_district": "Zhuqi Township",
+      "english_county": "Chiayi County"
+    },
+    {
+      "postal": "605",
+      "county": "嘉義縣",
+      "district": "阿里山鄉",
+      "english_district": "Alishan Township",
+      "english_county": "Chiayi County"
+    },
+    {
+      "postal": "606",
+      "county": "嘉義縣",
+      "district": "中埔鄉",
+      "english_district": "Zhongpu Township",
+      "english_county": "Chiayi County"
+    },
+    {
+      "postal": "607",
+      "county": "嘉義縣",
+      "district": "大埔鄉",
+      "english_district": "Dapu Township",
+      "english_county": "Chiayi County"
+    },
+    {
+      "postal": "608",
+      "county": "嘉義縣",
+      "district": "水上鄉",
+      "english_district": "Shuishang Township",
+      "english_county": "Chiayi County"
+    },
+    {
+      "postal": "611",
+      "county": "嘉義縣",
+      "district": "鹿草鄉",
+      "english_district": "Lucao Township",
+      "english_county": "Chiayi County"
+    },
+    {
+      "postal": "612",
+      "county": "嘉義縣",
+      "district": "太保市",
+      "english_district": "Taibao City",
+      "english_county": "Chiayi County"
+    },
+    {
+      "postal": "613",
+      "county": "嘉義縣",
+      "district": "朴子市",
+      "english_district": "Puzi City",
+      "english_county": "Chiayi County"
+    },
+    {
+      "postal": "614",
+      "county": "嘉義縣",
+      "district": "東石鄉",
+      "english_district": "Dongshi Township",
+      "english_county": "Chiayi County"
+    },
+    {
+      "postal": "615",
+      "county": "嘉義縣",
+      "district": "六腳鄉",
+      "english_district": "Liujiao Township",
+      "english_county": "Chiayi County"
+    },
+    {
+      "postal": "616",
+      "county": "嘉義縣",
+      "district": "新港鄉",
+      "english_district": "Xingang Township",
+      "english_county": "Chiayi County"
+    },
+    {
+      "postal": "621",
+      "county": "嘉義縣",
+      "district": "民雄鄉",
+      "english_district": "Minxiong Township",
+      "english_county": "Chiayi County"
+    },
+    {
+      "postal": "622",
+      "county": "嘉義縣",
+      "district": "大林鎮",
+      "english_district": "Dalin Township",
+      "english_county": "Chiayi County"
+    },
+    {
+      "postal": "623",
+      "county": "嘉義縣",
+      "district": "溪口鄉",
+      "english_district": "Xikou Township",
+      "english_county": "Chiayi County"
+    },
+    {
+      "postal": "624",
+      "county": "嘉義縣",
+      "district": "義竹鄉",
+      "english_district": "Yizhu Township",
+      "english_county": "Chiayi County"
+    },
+    {
+      "postal": "625",
+      "county": "嘉義縣",
+      "district": "布袋鎮",
+      "english_district": "Budai Township",
+      "english_county": "Chiayi County"
+    },
+    {
+      "postal": "630",
+      "county": "雲林縣",
+      "district": "斗南鎮",
+      "english_district": "Dounan Township",
+      "english_county": "Yunlin County"
+    },
+    {
+      "postal": "631",
+      "county": "雲林縣",
+      "district": "大埤鄉",
+      "english_district": "Dapi Township",
+      "english_county": "Yunlin County"
+    },
+    {
+      "postal": "632",
+      "county": "雲林縣",
+      "district": "虎尾鎮",
+      "english_district": "Huwei Township",
+      "english_county": "Yunlin County"
+    },
+    {
+      "postal": "633",
+      "county": "雲林縣",
+      "district": "土庫鎮",
+      "english_district": "Tuku Township",
+      "english_county": "Yunlin County"
+    },
+    {
+      "postal": "634",
+      "county": "雲林縣",
+      "district": "褒忠鄉",
+      "english_district": "Baozhong Township",
+      "english_county": "Yunlin County"
+    },
+    {
+      "postal": "635",
+      "county": "雲林縣",
+      "district": "東勢鄉",
+      "english_district": "Dongshi Township",
+      "english_county": "Yunlin County"
+    },
+    {
+      "postal": "636",
+      "county": "雲林縣",
+      "district": "臺西鄉",
+      "english_district": "Taixi Township",
+      "english_county": "Yunlin County"
+    },
+    {
+      "postal": "637",
+      "county": "雲林縣",
+      "district": "崙背鄉",
+      "english_district": "Lunbei Township",
+      "english_county": "Yunlin County"
+    },
+    {
+      "postal": "638",
+      "county": "雲林縣",
+      "district": "麥寮鄉",
+      "english_district": "Mailiao Township",
+      "english_county": "Yunlin County"
+    },
+    {
+      "postal": "640",
+      "county": "雲林縣",
+      "district": "斗六市",
+      "english_district": "Douliu City",
+      "english_county": "Yunlin County"
+    },
+    {
+      "postal": "643",
+      "county": "雲林縣",
+      "district": "林內鄉",
+      "english_district": "Linnei Township",
+      "english_county": "Yunlin County"
+    },
+    {
+      "postal": "646",
+      "county": "雲林縣",
+      "district": "古坑鄉",
+      "english_district": "Gukeng Township",
+      "english_county": "Yunlin County"
+    },
+    {
+      "postal": "647",
+      "county": "雲林縣",
+      "district": "莿桐鄉",
+      "english_district": "Citong Township",
+      "english_county": "Yunlin County"
+    },
+    {
+      "postal": "648",
+      "county": "雲林縣",
+      "district": "西螺鎮",
+      "english_district": "Xiluo Township",
+      "english_county": "Yunlin County"
+    },
+    {
+      "postal": "649",
+      "county": "雲林縣",
+      "district": "二崙鄉",
+      "english_district": "Erlun Township",
+      "english_county": "Yunlin County"
+    },
+    {
+      "postal": "651",
+      "county": "雲林縣",
+      "district": "北港鎮",
+      "english_district": "Beigang Township",
+      "english_county": "Yunlin County"
+    },
+    {
+      "postal": "652",
+      "county": "雲林縣",
+      "district": "水林鄉",
+      "english_district": "Shuilin Township",
+      "english_county": "Yunlin County"
+    },
+    {
+      "postal": "653",
+      "county": "雲林縣",
+      "district": "口湖鄉",
+      "english_district": "Kouhu Township",
+      "english_county": "Yunlin County"
+    },
+    {
+      "postal": "654",
+      "county": "雲林縣",
+      "district": "四湖鄉",
+      "english_district": "Sihu Township",
+      "english_county": "Yunlin County"
+    },
+    {
+      "postal": "655",
+      "county": "雲林縣",
+      "district": "元長鄉",
+      "english_district": "Yuanzhang Township",
+      "english_county": "Yunlin County"
+    },
+    {
+      "postal": "700",
+      "county": "臺南市",
+      "district": "中西區",
+      "english_district": "West Central Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "701",
+      "county": "臺南市",
+      "district": "東區",
+      "english_district": "East Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "702",
+      "county": "臺南市",
+      "district": "南區",
+      "english_district": "South Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "704",
+      "county": "臺南市",
+      "district": "北區",
+      "english_district": "North Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "708",
+      "county": "臺南市",
+      "district": "安平區",
+      "english_district": "Anping Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "709",
+      "county": "臺南市",
+      "district": "安南區",
+      "english_district": "Annan Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "710",
+      "county": "臺南市",
+      "district": "永康區",
+      "english_district": "Yongkang Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "711",
+      "county": "臺南市",
+      "district": "歸仁區",
+      "english_district": "Guiren Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "712",
+      "county": "臺南市",
+      "district": "新化區",
+      "english_district": "Xinhua Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "713",
+      "county": "臺南市",
+      "district": "左鎮區",
+      "english_district": "Zuozhen Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "714",
+      "county": "臺南市",
+      "district": "玉井區",
+      "english_district": "Yujing Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "715",
+      "county": "臺南市",
+      "district": "楠西區",
+      "english_district": "Nanxi Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "716",
+      "county": "臺南市",
+      "district": "南化區",
+      "english_district": "Nanhua Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "717",
+      "county": "臺南市",
+      "district": "仁德區",
+      "english_district": "Rende Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "718",
+      "county": "臺南市",
+      "district": "關廟區",
+      "english_district": "Guanmiao Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "719",
+      "county": "臺南市",
+      "district": "龍崎區",
+      "english_district": "Longqi Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "720",
+      "county": "臺南市",
+      "district": "官田區",
+      "english_district": "Guantian Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "721",
+      "county": "臺南市",
+      "district": "麻豆區",
+      "english_district": "Madou Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "722",
+      "county": "臺南市",
+      "district": "佳里區",
+      "english_district": "Jiali Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "723",
+      "county": "臺南市",
+      "district": "西港區",
+      "english_district": "Xigang Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "724",
+      "county": "臺南市",
+      "district": "七股區",
+      "english_district": "Qigu Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "725",
+      "county": "臺南市",
+      "district": "將軍區",
+      "english_district": "Jiangjun Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "726",
+      "county": "臺南市",
+      "district": "學甲區",
+      "english_district": "Xuejia Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "727",
+      "county": "臺南市",
+      "district": "北門區",
+      "english_district": "Beimen Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "730",
+      "county": "臺南市",
+      "district": "新營區",
+      "english_district": "Xinying Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "731",
+      "county": "臺南市",
+      "district": "後壁區",
+      "english_district": "Houbi Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "732",
+      "county": "臺南市",
+      "district": "白河區",
+      "english_district": "Baihe Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "733",
+      "county": "臺南市",
+      "district": "東山區",
+      "english_district": "Dongshan Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "734",
+      "county": "臺南市",
+      "district": "六甲區",
+      "english_district": "Liujia Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "735",
+      "county": "臺南市",
+      "district": "下營區",
+      "english_district": "Xiaying Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "736",
+      "county": "臺南市",
+      "district": "柳營區",
+      "english_district": "Liuying Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "737",
+      "county": "臺南市",
+      "district": "鹽水區",
+      "english_district": "Yanshui Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "741",
+      "county": "臺南市",
+      "district": "善化區",
+      "english_district": "Shanhua Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "742",
+      "county": "臺南市",
+      "district": "大內區",
+      "english_district": "Danei Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "743",
+      "county": "臺南市",
+      "district": "山上區",
+      "english_district": "Shanshang Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "744",
+      "county": "臺南市",
+      "district": "新市區",
+      "english_district": "Xinshi Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "745",
+      "county": "臺南市",
+      "district": "安定區",
+      "english_district": "Anding Dist.",
+      "english_county": "Tainan City"
+    },
+    {
+      "postal": "800",
+      "county": "高雄市",
+      "district": "新興區",
+      "english_district": "Xinxing Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "801",
+      "county": "高雄市",
+      "district": "前金區",
+      "english_district": "Qianjin Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "802",
+      "county": "高雄市",
+      "district": "苓雅區",
+      "english_district": "Lingya Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "803",
+      "county": "高雄市",
+      "district": "鹽埕區",
+      "english_district": "Yancheng Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "804",
+      "county": "高雄市",
+      "district": "鼓山區",
+      "english_district": "Gushan Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "805",
+      "county": "高雄市",
+      "district": "旗津區",
+      "english_district": "Qijin Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "806",
+      "county": "高雄市",
+      "district": "前鎮區",
+      "english_district": "Qianzhen Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "807",
+      "county": "高雄市",
+      "district": "三民區",
+      "english_district": "Sanmin Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "811",
+      "county": "高雄市",
+      "district": "楠梓區",
+      "english_district": "Nanzi Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "812",
+      "county": "高雄市",
+      "district": "小港區",
+      "english_district": "Xiaogang Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "813",
+      "county": "高雄市",
+      "district": "左營區",
+      "english_district": "Zuoying Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "814",
+      "county": "高雄市",
+      "district": "仁武區",
+      "english_district": "Renwu Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "815",
+      "county": "高雄市",
+      "district": "大社區",
+      "english_district": "Dashe Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "817",
+      "county": "高雄市",
+      "district": "東沙群島",
+      "english_district": "Dongsha Islands",
+      "english_county": "Nanhai Islands"
+    },
+    {
+      "postal": "819",
+      "county": "高雄市",
+      "district": "南沙群島",
+      "english_district": "Nansha Islands",
+      "english_county": "Nanhai Islands"
+    },
+    {
+      "postal": "820",
+      "county": "高雄市",
+      "district": "岡山區",
+      "english_district": "Gangshan Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "821",
+      "county": "高雄市",
+      "district": "路竹區",
+      "english_district": "Luzhu Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "822",
+      "county": "高雄市",
+      "district": "阿蓮區",
+      "english_district": "Alian Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "823",
+      "county": "高雄市",
+      "district": "田寮區",
+      "english_district": "Tianliao Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "824",
+      "county": "高雄市",
+      "district": "燕巢區",
+      "english_district": "Yanchao Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "825",
+      "county": "高雄市",
+      "district": "橋頭區",
+      "english_district": "Qiaotou Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "826",
+      "county": "高雄市",
+      "district": "梓官區",
+      "english_district": "Ziguan Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "827",
+      "county": "高雄市",
+      "district": "彌陀區",
+      "english_district": "Mituo Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "828",
+      "county": "高雄市",
+      "district": "永安區",
+      "english_district": "Yong’an Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "829",
+      "county": "高雄市",
+      "district": "湖內區",
+      "english_district": "Hunei Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "830",
+      "county": "高雄市",
+      "district": "鳳山區",
+      "english_district": "Fengshan Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "831",
+      "county": "高雄市",
+      "district": "大寮區",
+      "english_district": "Daliao Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "832",
+      "county": "高雄市",
+      "district": "林園區",
+      "english_district": "Linyuan Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "833",
+      "county": "高雄市",
+      "district": "鳥松區",
+      "english_district": "Niaosong Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "840",
+      "county": "高雄市",
+      "district": "大樹區",
+      "english_district": "Dashu Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "842",
+      "county": "高雄市",
+      "district": "旗山區",
+      "english_district": "Qishan Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "843",
+      "county": "高雄市",
+      "district": "美濃區",
+      "english_district": "Meinong Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "844",
+      "county": "高雄市",
+      "district": "六龜區",
+      "english_district": "Liugui Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "845",
+      "county": "高雄市",
+      "district": "內門區",
+      "english_district": "Neimen Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "846",
+      "county": "高雄市",
+      "district": "杉林區",
+      "english_district": "Shanlin Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "847",
+      "county": "高雄市",
+      "district": "甲仙區",
+      "english_district": "Jiaxian Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "848",
+      "county": "高雄市",
+      "district": "桃源區",
+      "english_district": "Taoyuan Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "849",
+      "county": "高雄市",
+      "district": "那瑪夏區",
+      "english_district": "Namaxia Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "851",
+      "county": "高雄市",
+      "district": "茂林區",
+      "english_district": "Maolin Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "852",
+      "county": "高雄市",
+      "district": "茄萣區",
+      "english_district": "Qieding Dist.",
+      "english_county": "Kaohsiung City"
+    },
+    {
+      "postal": "880",
+      "county": "澎湖縣",
+      "district": "馬公市",
+      "english_district": "Magong City",
+      "english_county": "Penghu County"
+    },
+    {
+      "postal": "881",
+      "county": "澎湖縣",
+      "district": "西嶼鄉",
+      "english_district": "Xiyu Township",
+      "english_county": "Penghu County"
+    },
+    {
+      "postal": "882",
+      "county": "澎湖縣",
+      "district": "望安鄉",
+      "english_district": "Wang’an Township",
+      "english_county": "Penghu County"
+    },
+    {
+      "postal": "883",
+      "county": "澎湖縣",
+      "district": "七美鄉",
+      "english_district": "Qimei Township",
+      "english_county": "Penghu County"
+    },
+    {
+      "postal": "884",
+      "county": "澎湖縣",
+      "district": "白沙鄉",
+      "english_district": "Baisha Township",
+      "english_county": "Penghu County"
+    },
+    {
+      "postal": "885",
+      "county": "澎湖縣",
+      "district": "湖西鄉",
+      "english_district": "Huxi Township",
+      "english_county": "Penghu County"
+    },
+    {
+      "postal": "890",
+      "county": "金門縣",
+      "district": "金沙鎮",
+      "english_district": "Jinsha Township",
+      "english_county": "Kinmen County"
+    },
+    {
+      "postal": "891",
+      "county": "金門縣",
+      "district": "金湖鎮",
+      "english_district": "Jinhu Township",
+      "english_county": "Kinmen County"
+    },
+    {
+      "postal": "892",
+      "county": "金門縣",
+      "district": "金寧鄉",
+      "english_district": "Jinning Township",
+      "english_county": "Kinmen County"
+    },
+    {
+      "postal": "893",
+      "county": "金門縣",
+      "district": "金城鎮",
+      "english_district": "Jincheng Township",
+      "english_county": "Kinmen County"
+    },
+    {
+      "postal": "894",
+      "county": "金門縣",
+      "district": "烈嶼鄉",
+      "english_district": "Lieyu Township",
+      "english_county": "Kinmen County"
+    },
+    {
+      "postal": "896",
+      "county": "金門縣",
+      "district": "烏坵鄉",
+      "english_district": "Wuqiu Township",
+      "english_county": "Kinmen County"
+    },
+    {
+      "postal": "900",
+      "county": "屏東縣",
+      "district": "屏東市",
+      "english_district": "Pingtung City",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "901",
+      "county": "屏東縣",
+      "district": "三地門鄉",
+      "english_district": "Sandimen Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "902",
+      "county": "屏東縣",
+      "district": "霧臺鄉",
+      "english_district": "Wutai Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "903",
+      "county": "屏東縣",
+      "district": "瑪家鄉",
+      "english_district": "Majia Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "904",
+      "county": "屏東縣",
+      "district": "九如鄉",
+      "english_district": "Jiuru Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "905",
+      "county": "屏東縣",
+      "district": "里港鄉",
+      "english_district": "Ligang Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "906",
+      "county": "屏東縣",
+      "district": "高樹鄉",
+      "english_district": "Gaoshu Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "907",
+      "county": "屏東縣",
+      "district": "鹽埔鄉",
+      "english_district": "Yanpu Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "908",
+      "county": "屏東縣",
+      "district": "長治鄉",
+      "english_district": "Changzhi Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "909",
+      "county": "屏東縣",
+      "district": "麟洛鄉",
+      "english_district": "Linluo Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "911",
+      "county": "屏東縣",
+      "district": "竹田鄉",
+      "english_district": "Zhutian Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "912",
+      "county": "屏東縣",
+      "district": "內埔鄉",
+      "english_district": "Neipu Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "913",
+      "county": "屏東縣",
+      "district": "萬丹鄉",
+      "english_district": "Wandan Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "920",
+      "county": "屏東縣",
+      "district": "潮州鎮",
+      "english_district": "Chaozhou Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "921",
+      "county": "屏東縣",
+      "district": "泰武鄉",
+      "english_district": "Taiwu Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "922",
+      "county": "屏東縣",
+      "district": "來義鄉",
+      "english_district": "Laiyi Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "923",
+      "county": "屏東縣",
+      "district": "萬巒鄉",
+      "english_district": "Wanluan Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "924",
+      "county": "屏東縣",
+      "district": "崁頂鄉",
+      "english_district": "Kanding Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "925",
+      "county": "屏東縣",
+      "district": "新埤鄉",
+      "english_district": "Xinpi Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "926",
+      "county": "屏東縣",
+      "district": "南州鄉",
+      "english_district": "Nanzhou Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "927",
+      "county": "屏東縣",
+      "district": "林邊鄉",
+      "english_district": "Linbian Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "928",
+      "county": "屏東縣",
+      "district": "東港鎮",
+      "english_district": "Donggang Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "929",
+      "county": "屏東縣",
+      "district": "琉球鄉",
+      "english_district": "Liuqiu Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "931",
+      "county": "屏東縣",
+      "district": "佳冬鄉",
+      "english_district": "Jiadong Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "932",
+      "county": "屏東縣",
+      "district": "新園鄉",
+      "english_district": "Xinyuan Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "940",
+      "county": "屏東縣",
+      "district": "枋寮鄉",
+      "english_district": "Fangliao Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "941",
+      "county": "屏東縣",
+      "district": "枋山鄉",
+      "english_district": "Fangshan Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "942",
+      "county": "屏東縣",
+      "district": "春日鄉",
+      "english_district": "Chunri Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "943",
+      "county": "屏東縣",
+      "district": "獅子鄉",
+      "english_district": "Shizi Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "944",
+      "county": "屏東縣",
+      "district": "車城鄉",
+      "english_district": "Checheng Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "945",
+      "county": "屏東縣",
+      "district": "牡丹鄉",
+      "english_district": "Mudan Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "946",
+      "county": "屏東縣",
+      "district": "恆春鎮",
+      "english_district": "Hengchun Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "947",
+      "county": "屏東縣",
+      "district": "滿州鄉",
+      "english_district": "Manzhou Township",
+      "english_county": "Pingtung County"
+    },
+    {
+      "postal": "950",
+      "county": "臺東縣",
+      "district": "臺東市",
+      "english_district": "Taitung City",
+      "english_county": "Taitung County"
+    },
+    {
+      "postal": "951",
+      "county": "臺東縣",
+      "district": "綠島鄉",
+      "english_district": "Ludao Township",
+      "english_county": "Taitung County"
+    },
+    {
+      "postal": "952",
+      "county": "臺東縣",
+      "district": "蘭嶼鄉",
+      "english_district": "Lanyu Township",
+      "english_county": "Taitung County"
+    },
+    {
+      "postal": "953",
+      "county": "臺東縣",
+      "district": "延平鄉",
+      "english_district": "Yanping Township",
+      "english_county": "Taitung County"
+    },
+    {
+      "postal": "954",
+      "county": "臺東縣",
+      "district": "卑南鄉",
+      "english_district": "Beinan Township",
+      "english_county": "Taitung County"
+    },
+    {
+      "postal": "955",
+      "county": "臺東縣",
+      "district": "鹿野鄉",
+      "english_district": "Luye Township",
+      "english_county": "Taitung County"
+    },
+    {
+      "postal": "956",
+      "county": "臺東縣",
+      "district": "關山鎮",
+      "english_district": "Guanshan Township",
+      "english_county": "Taitung County"
+    },
+    {
+      "postal": "957",
+      "county": "臺東縣",
+      "district": "海端鄉",
+      "english_district": "Haiduan Township",
+      "english_county": "Taitung County"
+    },
+    {
+      "postal": "958",
+      "county": "臺東縣",
+      "district": "池上鄉",
+      "english_district": "Chishang Township",
+      "english_county": "Taitung County"
+    },
+    {
+      "postal": "959",
+      "county": "臺東縣",
+      "district": "東河鄉",
+      "english_district": "Donghe Township",
+      "english_county": "Taitung County"
+    },
+    {
+      "postal": "961",
+      "county": "臺東縣",
+      "district": "成功鎮",
+      "english_district": "Chenggong Township",
+      "english_county": "Taitung County"
+    },
+    {
+      "postal": "962",
+      "county": "臺東縣",
+      "district": "長濱鄉",
+      "english_district": "Changbin Township",
+      "english_county": "Taitung County"
+    },
+    {
+      "postal": "963",
+      "county": "臺東縣",
+      "district": "太麻里鄉",
+      "english_district": "Taimali Township",
+      "english_county": "Taitung County"
+    },
+    {
+      "postal": "964",
+      "county": "臺東縣",
+      "district": "金峰鄉",
+      "english_district": "Jinfeng Township",
+      "english_county": "Taitung County"
+    },
+    {
+      "postal": "965",
+      "county": "臺東縣",
+      "district": "大武鄉",
+      "english_district": "Dawu Township",
+      "english_county": "Taitung County"
+    },
+    {
+      "postal": "966",
+      "county": "臺東縣",
+      "district": "達仁鄉",
+      "english_district": "Daren Township",
+      "english_county": "Taitung County"
+    },
+    {
+      "postal": "970",
+      "county": "花蓮縣",
+      "district": "花蓮市",
+      "english_district": "Hualien City",
+      "english_county": "Hualien County"
+    },
+    {
+      "postal": "971",
+      "county": "花蓮縣",
+      "district": "新城鄉",
+      "english_district": "Xincheng Township",
+      "english_county": "Hualien County"
+    },
+    {
+      "postal": "972",
+      "county": "花蓮縣",
+      "district": "秀林鄉",
+      "english_district": "Xiulin Township",
+      "english_county": "Hualien County"
+    },
+    {
+      "postal": "973",
+      "county": "花蓮縣",
+      "district": "吉安鄉",
+      "english_district": "Ji’an Township",
+      "english_county": "Hualien County"
+    },
+    {
+      "postal": "974",
+      "county": "花蓮縣",
+      "district": "壽豐鄉",
+      "english_district": "Shoufeng Township",
+      "english_county": "Hualien County"
+    },
+    {
+      "postal": "975",
+      "county": "花蓮縣",
+      "district": "鳳林鎮",
+      "english_district": "Fenglin Township",
+      "english_county": "Hualien County"
+    },
+    {
+      "postal": "976",
+      "county": "花蓮縣",
+      "district": "光復鄉",
+      "english_district": "Guangfu Township",
+      "english_county": "Hualien County"
+    },
+    {
+      "postal": "977",
+      "county": "花蓮縣",
+      "district": "豐濱鄉",
+      "english_district": "Fengbin Township",
+      "english_county": "Hualien County"
+    },
+    {
+      "postal": "978",
+      "county": "花蓮縣",
+      "district": "瑞穗鄉",
+      "english_district": "Ruisui Township",
+      "english_county": "Hualien County"
+    },
+    {
+      "postal": "979",
+      "county": "花蓮縣",
+      "district": "萬榮鄉",
+      "english_district": "Wanrong Township",
+      "english_county": "Hualien County"
+    },
+    {
+      "postal": "981",
+      "county": "花蓮縣",
+      "district": "玉里鎮",
+      "english_district": "Yuli Township",
+      "english_county": "Hualien County"
+    },
+    {
+      "postal": "982",
+      "county": "花蓮縣",
+      "district": "卓溪鄉",
+      "english_district": "Zhuoxi Township",
+      "english_county": "Hualien County"
+    },
+    {
+      "postal": "983",
+      "county": "花蓮縣",
+      "district": "富里鄉",
+      "english_district": "Fuli Township",
+      "english_county": "Hualien County"
+    }
+  ]
+}
