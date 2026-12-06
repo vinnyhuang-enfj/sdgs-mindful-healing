@@ -164,10 +164,6 @@
       overflow-y: auto;
     }
 
-    /* 隱藏水平捲軸（鏡頭快捷列） */
-    .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-
     /* 依安全區域位移浮動元件 */
     #app-header {
       top: calc(0.75rem + var(--safe-top));
@@ -229,7 +225,6 @@
     @media (max-height: 520px) and (orientation: landscape) {
       #app-header .header-sub { display: none; }
       #app-header { width: calc(48vw - 1rem); right: auto; }
-      #app-header > div:last-child { display: none; }
       #app-header h1 { font-size: 1.28rem; }
       #side-panel {
         left: auto;
@@ -374,14 +369,19 @@
       </div>
     </div>
 
-    <!-- Camera Presets Strip (Scrollable on small screens) -->
-    <div class="flex items-center gap-1.5 overflow-x-auto pb-1 pointer-events-auto no-scrollbar">
+    <!-- Camera presets: expandable menu on phones and tablets. -->
+    <nav id="camera-navigation" class="pointer-events-auto" aria-label="場景切換">
+      <button id="camera-toggle" class="glass-dark" onclick="toggleCameraMenu()" aria-expanded="false" aria-controls="camera-options">
+        <span>切換場景</span><span id="camera-current">🌳 森林全景</span><span class="camera-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div id="camera-options" class="flex items-center gap-1.5 overflow-x-auto pb-1">
       <button onclick="focusCamera('panorama')" aria-pressed="true" class="cam-btn glass-dark text-amber-100 hover:bg-stone-800 text-xs px-3 py-1.5 rounded-full whitespace-nowrap transition">🌳 森林全景</button>
       <button onclick="focusCamera('tv')" class="cam-btn glass-dark text-stone-100 hover:bg-stone-800 text-xs px-3 py-1.5 rounded-full whitespace-nowrap transition">📺 心情溫度計電視</button>
       <button onclick="focusCamera('breath')" class="cam-btn glass-dark text-stone-100 hover:bg-stone-800 text-xs px-3 py-1.5 rounded-full whitespace-nowrap transition">🪷 正念呼吸角</button>
       <button onclick="focusCamera('bowl')" class="cam-btn glass-dark text-stone-100 hover:bg-stone-800 text-xs px-3 py-1.5 rounded-full whitespace-nowrap transition"><svg class="forest-icon" aria-hidden="true"><use href="#forest-bowl"/></svg>頌缽療癒桌</button>
       <button onclick="focusCamera('sofa')" class="cam-btn glass-dark text-stone-100 hover:bg-stone-800 text-xs px-3 py-1.5 rounded-full whitespace-nowrap transition">🛋️ 沙發談心區</button>
-    </div>
+      </div>
+    </nav>
   </header>
 
   <!-- Character Dialogue Bubble (Floating Bottom-Left / Center on Mobile) -->
@@ -2157,11 +2157,37 @@
       };
     }
 
+    function toggleCameraMenu() {
+      const navigation = document.getElementById('camera-navigation');
+      const expanded = navigation.classList.toggle('expanded');
+      document.getElementById('camera-toggle').setAttribute('aria-expanded', expanded);
+      document.getElementById('app-header').classList.toggle('camera-menu-open', expanded);
+    }
+
+    function closeCameraMenu() {
+      document.getElementById('camera-navigation').classList.remove('expanded');
+      document.getElementById('camera-toggle').setAttribute('aria-expanded', 'false');
+      document.getElementById('app-header').classList.remove('camera-menu-open');
+    }
+
+    document.addEventListener('click', event => {
+      if (!document.getElementById('camera-navigation').contains(event.target)) closeCameraMenu();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && document.getElementById('camera-navigation').classList.contains('expanded')) {
+        closeCameraMenu();
+        document.getElementById('camera-toggle').focus();
+      }
+    });
+
     function focusCamera(presetKey) {
       const p = CAMERA_PRESETS[presetKey];
       if (!p) return;
+      closeCameraMenu();
       document.querySelectorAll('.cam-btn').forEach(button => {
-        button.setAttribute('aria-pressed', button.getAttribute('onclick') === `focusCamera('${presetKey}')`);
+        const selected = button.getAttribute('onclick') === `focusCamera('${presetKey}')`;
+        button.setAttribute('aria-pressed', selected);
+        if (selected) document.getElementById('camera-current').textContent = button.textContent.trim();
       });
       const view = getCameraView(p);
       camLerp = {

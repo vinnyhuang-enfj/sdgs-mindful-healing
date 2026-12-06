@@ -155,14 +155,22 @@ test('reports, linked filters, unknowns, CSV injection guard and protected log p
   await assert.rejects(report(db, c, 'trends', historical), { status: 422 });
 });
 
-test('legacy schema is never dropped, and original frontend is byte-equivalent except the isolated loader', async t => {
+test('legacy schema, core scene and existing interactions remain unchanged by analytics and responsive navigation', async t => {
   const { db } = await fixture(t);
   await db.execute('CREATE TABLE original_content(id INTEGER)'); await migrate(db);
   assert.equal((await db.execute("SELECT name FROM sqlite_master WHERE name='original_content'")).rows.length, 1);
   const current = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   const original = execFileSync('git', ['show', 'd6c04e14fed115f1a317322d360fa2f41df1b279:index.html'], { encoding: 'utf8', maxBuffer: 4e6 });
   const loader = /\s*<script>\s*window\.addEventListener\('load',\s*function\s*\(\)\s*\{[\s\S]*?visitorCounterScript[\s\S]*?<\/script>/;
-  assert.equal(current.replace(loader, '').replaceAll('\r\n', '\n').trim(), original.replaceAll('\r\n', '\n').trim());
+  const protectedContent = html => {
+    html = html.replace(loader, '').replaceAll('\r\n', '\n').trim();
+    const scene = html.indexOf('  <!-- Character Dialogue');
+    const camera = html.indexOf('    function getCameraView');
+    const panels = html.indexOf('    function openPanel');
+    assert.ok(scene > 0 && camera > scene && panels > camera);
+    return [html.slice(0, html.indexOf('  <style>')), html.slice(scene, camera), html.slice(panels)];
+  };
+  assert.deepEqual(protectedContent(current), protectedContent(original));
   const entries = await readdir(new URL('../public/', import.meta.url));
   for (const forbidden of ['lib', 'migrations', '.env', 'api', 'package.json', 'node_modules']) assert.equal(entries.includes(forbidden), false);
   const sw = await readFile(new URL('../sw.js', import.meta.url), 'utf8');

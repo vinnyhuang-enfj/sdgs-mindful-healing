@@ -59,6 +59,7 @@ button:focus-visible { outline: 3px solid #e4b54a; outline-offset: 3px; }
   border-color: #f0f3ba;
   box-shadow: inset 0 1px 4px #ffffcb80, 0 3px 12px #12381d50;
 }
+#camera-toggle { display: none; }
 #nav-dock {
   isolation: isolate;
   border: 2px solid #d2df9f;
@@ -90,6 +91,55 @@ button:focus-visible { outline: 3px solid #e4b54a; outline-offset: 3px; }
 #side-panel .bg-amber-600:hover { background-color: #30572b; }
 #side-panel input[type="range"] { accent-color: #59813d; }
 .custom-scroll::-webkit-scrollbar-thumb { background: #a6b77c; }
+
+@media (max-width: 1023.98px) {
+  #camera-navigation { position: relative; }
+  #camera-toggle {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    width: 100%;
+    min-height: 44px;
+    padding: .5rem .75rem;
+    border-radius: 1.25rem;
+    color: #fffde9;
+    font-size: 16px;
+    text-align: left;
+  }
+  #camera-current { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  #camera-toggle > span:first-child, .camera-chevron { flex-shrink: 0; }
+  #camera-navigation:not(.expanded) #camera-options { display: none; }
+  #camera-navigation.expanded .camera-chevron { transform: rotate(180deg); }
+  #app-header.camera-menu-open { z-index: 40; }
+  #camera-options {
+    position: absolute;
+    top: calc(100% + .5rem);
+    left: 0;
+    right: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+    max-height: calc(100dvh - var(--header-bottom) - .75rem);
+    overflow: auto;
+    padding: .6rem;
+    border: 1px solid var(--forest-border);
+    border-radius: 1.25rem;
+    background: var(--forest-cream);
+    box-shadow: 0 7px 22px #163c2433;
+    scrollbar-width: thin;
+  }
+  #camera-options .cam-btn {
+    min-width: 0;
+    min-height: 48px;
+    padding: .5rem;
+    border-radius: .85rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  #camera-options .cam-btn:last-child { grid-column: 1 / -1; }
+}
 
 @media (max-width: 767.98px) {
   .brand-panel.glass-panel { padding: .5rem 1.75rem .5rem .65rem; border-radius: 1.75rem; }
